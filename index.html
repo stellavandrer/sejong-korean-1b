@@ -182,6 +182,53 @@ footer.cr,.cr{text-align:center;font-size:.85em;margin:18px 0 0}.cr a{color:inhe
 .gpnav .p,.gpnav .gnl{flex:1}
 .gpnav .gpb{flex:none;width:52px;padding:0}
 :root[data-theme=contrast] .gfx{--wl:var(--line)}
+
+/* atelier d’écriture */
+.tx-sj,.tx-gr,.tx-ed,.tx-co,.tx-ls{margin-top:12px}
+.tx-h{margin:8px 0 6px;font-size:1.4em;line-height:1.25}
+.tx-c{margin:0;line-height:1.55}
+.tx-id{margin:10px 0 0;padding-left:1.2em;line-height:1.55}
+.tx-id li+li{margin-top:6px}
+.tx-n{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:.94em}
+.tx-gr h3,.tx-co h3,.tx-ls h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1.1em}
+.tx-gr>p.mut:first-of-type{margin:0 0 12px;font-size:.94em}
+.tx-pts{display:flex;flex-wrap:wrap;gap:8px}
+.tx-pt{border-radius:999px;padding:6px 14px 6px 8px;min-height:44px;gap:8px;font-weight:600;text-align:left}
+.tx-pt .tx-ck{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--mut);color:transparent}
+.tx-pt.hit{background:var(--ok);border-color:var(--okt);color:var(--okt)}
+.tx-pt.hit .tx-ck{background:var(--okt);border:0;color:var(--ok)}
+.tx-pt small{font-weight:400;opacity:.8}
+.tx-note{margin:12px 0 0;font-size:.88em;line-height:1.5}
+.tx-lab{display:block;font-weight:700;margin:0 0 8px}
+.tx-fh{margin-top:14px}
+#txa{min-height:168px;font-size:1.15em;line-height:1.65;resize:none;overflow:hidden}
+#txr{margin-top:8px;min-height:110px;line-height:1.5;resize:none;overflow:hidden}
+.tx-st{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:8px;font-size:.94em}
+#txs{font-size:.88em}
+.tx-st #txn{display:inline-flex;align-items:center;gap:4px}
+.tx-good{color:var(--okt);font-weight:600}
+.tx-ed .kbd{position:sticky;bottom:0;z-index:3;background:var(--paper);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-bottom:-8px}
+.tx-w{margin-top:14px}
+.tx-w summary{cursor:pointer;font-weight:700;padding:11px 0}
+.tx-wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tx-wl button{flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:6px 10px;border-radius:12px;text-align:left;white-space:normal}
+.tx-wl small{color:var(--mut);font-size:.78em;max-width:14em}
+.tx-del{margin-top:14px;color:var(--mut);font-size:.94em}
+.tx-steps{margin:12px 0 0;padding-left:1.4em;line-height:1.5}
+.tx-steps>li{margin:0 0 16px;padding-left:2px}
+.tx-steps>li::marker{font-weight:800;color:var(--acc)}
+.tx-steps .bar{margin-top:8px}
+.tx-steps .fb{margin-top:8px}
+.tx-ai{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tx-ai .lb{border-radius:999px}
+.tx-pr summary{cursor:pointer;font-weight:600;padding:11px 0}
+.tx-pr pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.86em;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 0;max-height:50vh;overflow:auto}
+.tx-it{width:100%;justify-content:space-between!important;text-align:left;margin-top:8px;padding:12px 14px;gap:10px;border-radius:14px}
+.tx-it>span:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tx-it small{color:var(--mut);font-weight:400}
+.tx-it.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tx-ok{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ok);color:var(--okt)}
+.chips .tx-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:5px;vertical-align:middle;opacity:.75}
 </style></head><body>
 <header class="appbar"><div class="in"><button id="bk" class="icon" aria-label="Retour" hidden></button><div class="brand"><div class="seal" aria-hidden="true">한</div><h1><small>SEJONG 1B</small><span id="ttl">Révisions</span></h1></div><select id="sc" aria-label="Leçons à réviser"></select><button id="scb" aria-haspopup="dialog" hidden></button><button id="srb" class="icon" aria-label="Rechercher dans le manuel"></button></div></header>
 <section id="pn" class="card" hidden style="max-width:868px;width:calc(100% - 32px);margin:14px auto" aria-label="Confort de lecture"></section>
@@ -738,7 +785,7 @@ V.inst=()=>{const url=location.origin+location.pathname,p=PF(),sa=SA(),blk=(t,b,
  if(DIP)document.querySelectorAll('[data-inst]').forEach(b=>b.hidden=false)};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // Mise à jour de l'appli installée : à l'ouverture et au retour sur l'appli, on compare avec la version publiée
-const BUILD='2026-12-06.6';
+const BUILD='2026-12-06.7';
 const goNew=v=>{location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};
 function showUpd(v){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.25)';d.innerHTML='<span>Une nouvelle version est disponible.</span><button style="min-height:40px;padding:6px 14px;border-radius:10px;border:0;background:var(--paper);color:var(--ink);font-weight:700">Mettre à jour</button>';d.querySelector('button').onclick=()=>goNew(v);document.body.appendChild(d)}
 async function chkVer(auto){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),v=(await r.json()).build;if(!v||v===BUILD)return;let t=0;try{t=+sessionStorage.getItem('sk_rl')||0}catch(e){}if(auto&&Date.now()-t>60000&&!(K&&K.run)&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){try{sessionStorage.setItem('sk_rl',String(Date.now()))}catch(e){}goNew(v);return}showUpd(v)}catch(e){}}
@@ -767,15 +814,15 @@ function hg(str){const a=[...String(str).normalize('NFC')],out=[],isV=c=>c!==und
    out.push(String.fromCharCode(0xAC00+(l*21+vi)*28+ti));i=j}else{out.push(c);i++}}return out.join('')}
 
 const KBR={ko:['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'],kos:['ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'],num:['1234567890','.,?!~()-·…%','/+:;'],abc:['qwertyuiop','asdfghjkl','zxcvbnm'],ABC:['QWERTYUIOP','ASDFGHJKL','ZXCVBNM']};
-function mountKbd(inp,f){inp.readOnly=true;inp.setAttribute('inputmode','none');let buf=[...(inp.value||'')],lay='ko';const box=document.createElement('div');box.className='kbd';box.setAttribute('role','group');box.setAttribute('aria-label','Clavier coréen');f.after(box);
+function mountKbd(inp,f,nl){inp.readOnly=true;inp.setAttribute('inputmode','none');let buf=[...(inp.value||'')],lay='ko';const box=document.createElement('div');box.className='kbd';box.setAttribute('role','group');box.setAttribute('aria-label','Clavier coréen');f.after(box);
  const draw=()=>{const rows=KBR[lay].map((r,i)=>`<div class='kr'>${i===2&&lay!=='num'?`<button type='button' data-k='⇧' class='${lay==='kos'||lay==='ABC'?'on':''}' aria-label='Majuscule'>⇧</button>`:''}${[...r].map(c=>`<button type='button' data-k='${c}'>${c}</button>`).join('')}</div>`).join('');
-  box.innerHTML=rows+`<div class='kr'><button type='button' data-k='LKO' class='${lay==='ko'||lay==='kos'?'on':''}'>가</button><button type='button' data-k='LNUM' class='${lay==='num'?'on':''}'>123</button><button type='button' data-k='LABC' class='${lay==='abc'||lay==='ABC'?'on':''}'>ABC</button><button type='button' data-k=' ' class='w3' aria-label='Espace'>espace</button><button type='button' data-k='⌫' aria-label='Effacer'>⌫</button></div><button type='button' class='lk' data-kb='os'>Utiliser le clavier du téléphone</button>`};
+  box.innerHTML=rows+`<div class='kr'><button type='button' data-k='LKO' class='${lay==='ko'||lay==='kos'?'on':''}'>가</button><button type='button' data-k='LNUM' class='${lay==='num'?'on':''}'>123</button><button type='button' data-k='LABC' class='${lay==='abc'||lay==='ABC'?'on':''}'>ABC</button><button type='button' data-k=' ' class='w3' aria-label='Espace'>espace</button>${nl?`<button type='button' data-k='NL' aria-label='Aller à la ligne'>↵</button>`:''}<button type='button' data-k='⌫' aria-label='Effacer'>⌫</button></div><button type='button' class='lk' data-kb='os'>Utiliser le clavier du téléphone</button>`};
  box.addEventListener('mousedown',e=>e.preventDefault());
- box.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||(K&&K.done))return;const k=b.dataset.k;
+ box.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||(K&&K.done))return;const k=b.dataset.k;if(hg(buf.join(''))!==inp.value)buf=[...inp.value];
   if(k==='⌫')buf.pop();
   else if(k==='⇧'){lay=lay==='ko'?'kos':lay==='kos'?'ko':lay==='abc'?'ABC':lay==='ABC'?'abc':lay;draw();return}
   else if(k==='LKO'){lay='ko';draw();return}else if(k==='LNUM'){lay='num';draw();return}else if(k==='LABC'){lay='abc';draw();return}
-  else{buf.push(k);if(lay==='kos'){lay='ko';draw()}else if(lay==='ABC'){lay='abc';draw()}}
+  else{buf.push(k==='NL'?'\n':k);if(lay==='kos'){lay='ko';draw()}else if(lay==='ABC'){lay='abc';draw()}}
   inp.value=hg(buf.join(''));inp.dispatchEvent(new Event('input',{bubbles:true}))});
  draw()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kb]');if(!b)return;try{localStorage.setItem('sk_kb',b.dataset.kb)}catch(x){}go(cur)});
@@ -1151,11 +1198,11 @@ V.course=()=>{const ls=GR.map(g=>g[0]);let c=+S.cl;if(!ls.includes(c))c=units()[
  const pan=(j,h)=>`<section class='gpn' id='gpn${j}' role='tabpanel' aria-labelledby='gpt${j}'${j===k?'':' hidden'}>${h}</section>`;
  const bil=`<h3 class='gpt' tabindex='-1'>Bilan de la leçon ${c}</h3>${GT[c]?`<section class='gs'>${hd('bulb','Conseil')}<p class='gtxt'>${frnb(GT[c][0])}</p></section><section class='gs'>${hd('alert','Piège à éviter')}<p class='gtxt'>${frnb(GT[c][1])}</p></section>`:''}${GQ.d.length?`<section class='gs' id='gqzw'>${hd('check','Vérifie que tu as compris')}<div id='gqz'></div></section>`:''}<div class='bar gsb'><button class='p' data-gx='${c}'>${ic('spell',18)} S’entraîner sur cette leçon</button></div>${wbHTML(c)}<div class='gpnav'><button type='button' class='gpb' data-gpt='${n-1}' data-gpf aria-label='Revenir au dernier point'>${ic('back',20)}</button>${i<ls.length-1?`<button type='button' class='gnl' data-cl='${ls[i+1]}'>Leçon ${ls[i+1]} ${ic('arrow',18)}</button>`:''}</div>`;
  set(`${chips(ls,c,'cl',1)}<div class='bkl'><a class='lb' href='${NUE+mainBook()[4]}' target='_blank' rel='noopener'>${ic('book',18)} Lire le manuel ${BK}</a><button data-gt='res'>${ic('list',18)} Tous mes livres</button></div><div class='card gcard' id='gpw' data-n='${n}'><div class='glh'><h2 class='ko'>${T}</h2><p class='glm'>Leçon ${c} · ${n} point${n>1?'s':''} de grammaire</p></div><div class='gplan'><p class='gplh' id='gplh'>Dans cette leçon</p><div class='gpls' role='tablist' aria-labelledby='gplh' aria-orientation='vertical'>${P.map((p,j)=>tab(j,j+1,`<span class='ko'>${p[0]}</span>`)).join('')}${tab(n,ic('check',16),'Bilan : conseils et quiz')}</div></div>${P.map((p,j)=>pan(j,gpHTML(p,j,c,n)+pnav(j))).join('')}${pan(n,bil)}</div>
- <div class='card' style='margin-top:12px'><h2 style='margin:0 0 4px;font-size:1.1em'>S’entraîner sur la leçon ${c}</h2><p class='mut' style='margin:0'>Pour réviser plusieurs leçons à la fois : onglet Exercices, partie Grammaire.</p><div class='bar' style='margin-top:12px'><button class='p' data-once='gram|${c}'>${ic('spell')} Quiz de grammaire</button><button data-once='gord|${c}'>${ic('listord')} Mots en ordre</button></div><button class='tile' data-gt='conj' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('book',20)}</span><b>Conjugaison : 보다 → 봐요</b><small>La méthode -아요 / -어요, le passé, le formel et les irréguliers</small></button><button class='tile' data-gt='res' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('list',20)}</span><b>Livres officiels, ${BK}</b><small>Manuel, cahier d’exercices et audios sur le site officiel</small></button><p class='mut' style='margin:12px 0 0;font-size:.9em'>Résumés rédigés pour t’aider à réviser, d’après le plan du manuel. Pour le détail, reporte-toi à ton livre.</p></div>`);
+ <div class='card' style='margin-top:12px'><h2 style='margin:0 0 4px;font-size:1.1em'>S’entraîner sur la leçon ${c}</h2><p class='mut' style='margin:0'>Pour réviser plusieurs leçons à la fois : onglet Exercices, partie Grammaire.</p><div class='bar' style='margin-top:12px'><button class='p' data-once='gram|${c}'>${ic('spell')} Quiz de grammaire</button><button data-once='gord|${c}'>${ic('listord')} Mots en ordre</button></div>${txSj(c)?`<button class='tile' data-txl='${c}' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('pen',20)}</span><b>Écrire un texte : ${txSj(c)[1]}</b><small>Un sujet sur cette leçon, à faire corriger gratuitement par une IA</small></button>`:''}<button class='tile' data-gt='conj' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('book',20)}</span><b>Conjugaison : 보다 → 봐요</b><small>La méthode -아요 / -어요, le passé, le formel et les irréguliers</small></button><button class='tile' data-gt='res' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('list',20)}</span><b>Livres officiels, ${BK}</b><small>Manuel, cahier d’exercices et audios sur le site officiel</small></button><p class='mut' style='margin:12px 0 0;font-size:.9em'>Résumés rédigés pour t’aider à réviser, d’après le plan du manuel. Pour le détail, reporte-toi à ton livre.</p></div>`);
  gqzRender();showChip()};
 
-const EXL={flash:['Cartes','layers','Retourne et mémorise'],sheet:['Fiche','file','La fiche du cours, à surligner'],list:['Liste','list','Tous les mots, avec recherche'],quiz:['Quiz','help','20 questions à choix'],fill:['Phrases','type','Complète la phrase'],odd:['Intrus','target','Trouve le mot qui ne va pas'],order:['Syllabes','shuffle','Reconstitue le mot'],write:['Écriture','edit','Écris en coréen'],pairs:['Paires','grid','Associe mots et traductions'],speed:['Chrono','timer','60 secondes, un maximum de points'],exam:['Examen blanc','trophy','5 parties, 40 questions, 25 min'],daily:['Révision du jour','flame','Les mots à revoir aujourd’hui'],expr:['Expressions','type','Trouve le mot qui manque'],listen:['Écoute','vol','Entends le mot, trouve le sens'],dict:['Dictée','type','Écoute et écris en coréen'],comp:['Compréhension','ear','Comprends une phrase entendue'],pron:['Prononciation','spark','Comment ça se prononce vraiment ?'],rep:['Répète et compare','mic','Enregistre-toi et compare'],gram:['Quiz de grammaire','spell','Choisis la bonne forme'],gord:['Mots en ordre','listord','Remets la phrase en ordre'],conj:['Conjugaison','book','La méthode et les irréguliers'],res:['Livres officiels','list','Manuels, cahiers et audios'],pic:['Images','grid','Quel mot pour cette image ?'],inst:['Installer l’appli','grid','Sur téléphone et ordinateur'],conjq:['Conjuguer','swap','보다 → 봐요 : à toi !'],find:['Recherche','search','Un mot, une forme, une règle']};
-const EXER=new Set(['expr','dict','comp','pron','rep','listen','flash','quiz','fill','odd','order','write','pairs','speed','exam','daily','gram','gord','conjq','pic','find']);
+const EXL={flash:['Cartes','layers','Retourne et mémorise'],sheet:['Fiche','file','La fiche du cours, à surligner'],list:['Liste','list','Tous les mots, avec recherche'],quiz:['Quiz','help','20 questions à choix'],fill:['Phrases','type','Complète la phrase'],odd:['Intrus','target','Trouve le mot qui ne va pas'],order:['Syllabes','shuffle','Reconstitue le mot'],write:['Écriture','edit','Écris en coréen'],redac:['Atelier d’écriture','pen','Un sujet par leçon, à faire corriger'],pairs:['Paires','grid','Associe mots et traductions'],speed:['Chrono','timer','60 secondes, un maximum de points'],exam:['Examen blanc','trophy','5 parties, 40 questions, 25 min'],daily:['Révision du jour','flame','Les mots à revoir aujourd’hui'],expr:['Expressions','type','Trouve le mot qui manque'],listen:['Écoute','vol','Entends le mot, trouve le sens'],dict:['Dictée','type','Écoute et écris en coréen'],comp:['Compréhension','ear','Comprends une phrase entendue'],pron:['Prononciation','spark','Comment ça se prononce vraiment ?'],rep:['Répète et compare','mic','Enregistre-toi et compare'],gram:['Quiz de grammaire','spell','Choisis la bonne forme'],gord:['Mots en ordre','listord','Remets la phrase en ordre'],conj:['Conjugaison','book','La méthode et les irréguliers'],res:['Livres officiels','list','Manuels, cahiers et audios'],pic:['Images','grid','Quel mot pour cette image ?'],inst:['Installer l’appli','grid','Sur téléphone et ordinateur'],conjq:['Conjuguer','swap','보다 → 봐요 : à toi !'],find:['Recherche','search','Un mot, une forme, une règle']};
+const EXER=new Set(['expr','dict','comp','pron','rep','listen','flash','quiz','fill','odd','order','write','redac','pairs','speed','exam','daily','gram','gord','conjq','pic','find']);
 const TABS=[['home','Accueil','home'],['hub','Exercices','layers'],['course','Cours','book'],['stats','Progrès','trophy'],['set','Réglages','sliders']];
 const TABOF={home:'home',hub:'hub',sheet:'hub',list:'hub',course:'course',conj:'course',res:'course',stats:'stats',set:'set',inst:'set'};
 const wodItem=()=>{const[y,m,d]=today().split('-').map(Number),n=Math.floor(Date.UTC(y,m-1,d)/864e5),L=lessonsOf(),E0=EX.filter(x=>L.has(x[0])),E=E0.length?E0:EX,x=E[(n*7)%E.length];return{x,w:A.find(w=>w.ko===x[3]&&w.l===x[0])}};
@@ -1200,8 +1247,348 @@ const forYou=()=>{const due=dueList().length,rows=[],wl=weakLesson(),last=S.last
  if(!rows.length)rows.push({g:'flash',i:'layers',t:'Commencer par les cartes',s:'Découvre les mots de ta sélection'});
  return `<section class='card fy'><div class='eyebrow'>${ic('spark',14)} Pour toi aujourd’hui</div>${rows.map((r,k)=>`<button class='fyr ${k?'':'first'}' ${r.wl?`data-once='quiz|${r.wl}'`:`data-gt='${r.g}'`}><span class='ti'>${ic(r.i,20)}</span><span><b>${r.t}</b><small>${r.s}</small></span>${ic('arrow',18)}</button>`).join('')}</section>`};
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-once]');if(b){const[v,x]=b.dataset.once.split('|');once(v,x)}});
+// ===== Atelier d’écriture : sujets par leçon + repérage indicatif des points de grammaire =====
+// TXS[livre][leçon-1] = [titre coréen, titre français, consigne, [idées]]
+const TXS={
+'1A':[
+['자기소개','Te présenter','Présente-toi à ta nouvelle classe de coréen.',['Comment tu t’appelles ?','Tu viens de quel pays ?','Quel est ton métier ? Tu es étudiant(e) ?']],
+['친구 소개','Présenter un ami','Présente un ami ou une personne de ta famille.',['Comment s’appelle cette personne ? Quel est son métier ?','Dis aussi ce qu’elle n’est pas (… 아니에요).','Quel est son numéro de téléphone ? (invente-le)']],
+['제 방','Ta chambre','Décris ta chambre ou ton bureau : où sont les objets ?',['Qu’est-ce qu’il y a sur ton bureau ?','Où est ton sac ? Et ta montre ?','Qu’est-ce qu’il n’y a pas dans ta chambre ?']],
+['저의 하루','Ta journée','Raconte ce que tu fais aujourd’hui.',['Qu’est-ce que tu manges et bois ?','Qu’est-ce que tu lis, regardes ou écoutes ?','Tu étudies le coréen ? Tu travailles ?']],
+['장보기','Faire les courses','Raconte où tu vas pour faire tes courses et ce que tu achètes.',['Où vas-tu : au supermarché, au grand magasin ?','Qu’est-ce que tu achètes ? (avec 하고)','Avec qui y vas-tu ?']],
+['가게에서','Au magasin','Écris un petit dialogue dans un magasin : tu demandes des choses en précisant la quantité.',['Que demandes-tu ? (사과 세 개, 커피 두 잔…)','Que dit le vendeur ? (-(으)세요)','Combien ça coûte ?']],
+['제 일주일','Ta semaine','Décris ton emploi du temps de la semaine.',['À quelle heure te lèves-tu ? À quelle heure commences-tu ?','Que fais-tu le lundi, le samedi ?','À quelle heure te couches-tu ?']],
+['좋아하는 계절','Ta saison préférée','Parle du temps qu’il fait aujourd’hui et de ta saison préférée.',['Quel temps fait-il aujourd’hui ?','Quelle saison aimes-tu ? Pourquoi ?','Qu’est-ce que tu ne fais pas quand il fait froid ? (안)']],
+['지난 주말','Le week-end dernier','Raconte ce que tu as fait le week-end dernier.',['Où es-tu allé(e) ? Qu’as-tu fait là-bas ? (에서)','Avec qui ?','C’était amusant ?']],
+['주말 약속','Proposer une sortie','Écris un message à un ami pour lui proposer une sortie.',['Qu’est-ce que tu as envie de faire ? (-고 싶다)','Propose un jour et une heure (-(으)ㄹ까요?)','Où est-ce que vous vous retrouvez ?']]],
+'1B':[
+['좋아하는 음식','Tes goûts','Parle des plats et des choses que tu aimes.',['Quel genre de plat aimes-tu ? (무슨)','Quel plat coréen as-tu déjà goûté ?','Qu’est-ce que tu ne sais pas faire ou ne peux pas manger ? (못)']],
+['제 취미','Tes loisirs','Présente tes loisirs et les endroits où tu vas.',['Quels sont tes loisirs ?','Où vas-tu pour les pratiquer ? (-(으)러 가다)','Ta famille ou tes amis aiment ça aussi ? (도)']],
+['이번 주말 계획','Tes projets du week-end','Raconte ce que tu vas faire ce week-end et ce que tu vas porter.',['Que vas-tu faire ? (-(으)ㄹ 거예요)','Pourquoi ? (-아서/어서)','Quels vêtements vas-tu mettre ?']],
+['물건을 팝니다','Petite annonce','Écris une petite annonce pour vendre un objet, en style poli formel (-ㅂ니다/습니다).',['Quel objet vends-tu ?','Décris-le : taille, couleur, état (큰, 작은, 편한…)','Combien coûte-t-il ? Comment te contacter ?']],
+['길 안내','Indiquer le chemin','Explique à quelqu’un comment aller d’un endroit à un autre dans un bâtiment ou un quartier.',['Où veut aller la personne ? (어디, 어떻게)','Par où passer : tout droit, à droite, en haut ? ((으)로)','Combien de temps ça prend ?']],
+['집에서 학교까지','Le trajet','Décris ton trajet de chez toi à ton cours de coréen ou à ton travail.',['Quel moyen de transport prends-tu ?','De où à où ? (에서 ~ 까지)','Combien de temps ça prend ? Pour finir, propose à quelqu’un de faire le trajet avec toi (같이 + -아요/어요)']],
+['여행 계획','Projet de voyage','Présente le voyage que tu as l’intention de faire.',['Où veux-tu aller et quand ? (-(으)려고 하다)','Que vas-tu faire là-bas ? (-고)','Qu’est-ce que tu vas emporter ?']],
+['기억에 남는 여행','Un souvenir de sortie','Raconte une visite, un festival ou un voyage, et compare avec une autre fois.',['Qu’as-tu fait d’abord, et ensuite ? (-(으)ㄴ 후에)','Qu’est-ce qui était le mieux ? (보다 더)','Qu’as-tu mangé ou acheté ?']],
+['아플 때','Quand tu es malade','Tu as attrapé un rhume : décris ce qui ne va pas et ce que tu dois faire.',['Où as-tu mal ? Quels sont tes symptômes ?','Que dois-tu faire ? (-아야/어야 되다)','C’est dur, mais… (-지만)']],
+['제 생활 습관','Tes habitudes','Décris tes habitudes de la journée, du matin au soir.',['Que fais-tu avant de partir le matin ? (-기 전에)','Une suite d’actions : je me lève et je… (-아서/어서)','Quelle bonne habitude veux-tu garder ?']],
+['초대장','Une invitation','Écris une invitation à une fête ou une réunion entre amis.',['Quand et où a lieu la fête ?','Qu’est-ce que les invités peuvent faire ? (-(으)ㄹ 수 있다)','Qu’est-ce que tu es en train de préparer ? (-고 있다)']],
+['특별한 선물','Un cadeau','Raconte quel cadeau tu vas offrir, à qui, et pourquoi.',['À qui offres-tu un cadeau ? (에게 / 한테)','Pour quelle occasion ?','Pourquoi as-tu choisi ce cadeau ? (-(으)니까)']]],
+'2A':[
+['제 일','Ton travail','Présente-toi et explique ton travail ou tes études.',['Comment t’appelles-tu ? ((이)라고 하다)','Quel travail fais-tu ? (le travail qui consiste à… : -는)','Qu’est-ce qui te plaît dans ce travail ?']],
+['휴일에 하는 일','Tes jours de repos','Raconte ce que tu fais pendant tes jours de repos.',['Que fais-tu d’habitude ? (-거나 / (이)나)','Quelle activité aimes-tu le plus ?','Propose une activité à un ami et demande son avis (-(으)ㄹ까요?)']],
+['나의 일과','Ta routine','Décris ta routine de la semaine.',['Que fais-tu tous les matins, chaque semaine ? (마다)','Que fais-tu quand tu es fatigué(e) ? (-(으)ㄹ 때)','Quel moment de la journée préfères-tu ?']],
+['무엇을 입을까?','Quoi mettre ?','Tu as prévu une sortie avec des amis : raconte ce que vous avez décidé et ta tenue.',['Qu’avez-vous décidé de faire ? (-기로 하다)','Que vas-tu porter ? (X에다가 Y)','Pourquoi as-tu choisi cette tenue ?']],
+['우리 집','Ton logement','Décris ton logement : ce qui est pratique et ce qui ne l’est pas.',['Comment est ta maison ou ton appartement ?','Qu’est-ce qui est agréable à faire chez toi ? (-기가 좋다)','Qu’est-ce qui ne va pas ? (-지 않다, -지 못하다)']],
+['좋아하는 장소','Ton endroit préféré','Décris un café ou un endroit où tu aimes passer du temps.',['Comment est l’ambiance ? Qu’y a-t-il aux murs, sur les tables ?','Que fais-tu là-bas en même temps ? (-(으)면서)','Pose une question à ton lecteur (-지요?)']],
+['스트레스를 받으면','Le stress','Raconte ce qui se passe quand tu es stressé(e) ou fatigué(e).',['Que se passe-t-il quand tu es stressé(e) ? (-(으)면)','Que fais-tu pour aller mieux ?','Un conseil pour quelqu’un de stressé ?']],
+['친구에게 하는 조언','Conseiller un ami','Un ami a un problème (il dort mal, il s’énerve facilement…). Explique la situation et conseille-le.',['Quel est son problème ? (-는데 / -(으)ㄴ데)','Que devrait-il essayer ? (-아/어 보세요)','Qu’est-ce qui marche pour toi ?']],
+['뭐 먹을까요?','Choisir un restaurant','Tu choisis où et quoi manger avec un ami. Écris votre discussion ou raconte-la.',['Qu’est-ce qui a l’air bon ? (-는/(으)ㄴ/(으)ㄹ 것 같다)','Fais une proposition (-는 게 어때요?)','Qu’avez-vous choisi finalement ?']],
+['갖고 싶은 물건','Un objet qui te plaît','Décris un objet que tu aimerais avoir (vêtement, sac, chaussures…).',['De quelle couleur ? Quelle forme ? (빨간, 까만, 하얀…)','Pourquoi te plaît-il ?','Qu’est-ce que tu souhaites ? (-(으)면 좋겠다)']],
+['여행 경험','Une expérience de voyage','Raconte un voyage que tu as fait.',['Es-tu déjà allé(e) en Corée ou dans un autre pays ? (-(으)ㄴ 적이 있다)','Combien de temps es-tu resté(e) ? (동안)','Qu’as-tu préparé avant de partir ?']],
+['여행 후기','Avis sur un voyage','Écris ton avis sur un lieu que tu as visité.',['Qu’as-tu essayé de faire ou de manger ? (-아/어 보다)','Qu’as-tu acheté ou vu ? (-(으)ㄴ + nom)','Le conseillerais-tu ? Pourquoi ?']]],
+'2B':[
+['모임을 만들어요','Organiser une activité','Écris un message à des amis pour organiser une activité ensemble.',['Que proposes-tu ? (-(으)ㄹ래요?)','De quoi te charges-tu ? (-(으)ㄹ게요)','Quand et où vous retrouvez-vous ?']],
+['행사 안내','Annoncer un événement','Annonce un événement et explique comment y venir.',['Quel événement ? Qu’est-ce qu’il y aura ? (-(으)ㄹ + nom)','Comment venir depuis la station ? (에서부터)','Combien de temps faut-il à pied ?']],
+['소중한 물건','Un objet précieux','Présente un objet précieux pour toi et la personne qui te l’a donné.',['Qui te l’a donné ? (-(으)시- : 할머니께서 주셨어요)','Pourquoi est-il précieux ?','À qui le montres-tu ? (에게만, 에게도)']],
+['오늘의 일기','Ton journal','Écris ton journal d’une journée où il s’est passé quelque chose d’inattendu.',['Que faisais-tu quand c’est arrivé ? (-다가)','Qui t’a aidé(e) ? (-아/어 주다)','Comment te sentais-tu ?']],
+['공연장 예절','Les bonnes manières','Écris les règles à respecter dans une salle de spectacle ou au cinéma.',['Qu’est-ce qu’il ne faut pas faire ? (-지 말다)','Pourquoi ?','Une réaction sur place (-네요)']],
+['지켜야 할 규칙','Les règles d’un lieu','Présente les règles d’un lieu que tu connais (bibliothèque, bureau, classe).',['Qu’est-ce qu’on a le droit de faire ? (-아도/어도 되다)','Qu’est-ce qui est interdit ? (-(으)면 안 되다)','Que penses-tu de ces règles ?']],
+['내 친구의 성격','Le caractère d’un proche','Décris le caractère d’un ami ou d’un membre de ta famille.',['Comment est son caractère ?','Qu’as-tu appris de cette personne ? (에게서 / 한테서)','Une chose que tu as découverte à son sujet (-(으)니까)']],
+['옛날의 나와 지금의 나','Avant et maintenant','Compare la personne que tu étais avant et celle que tu es aujourd’hui.',['Comment étais-tu avant ? Et maintenant ? (-는데 / -(으)ㄴ데)','Qu’est-ce qui a changé dans tes goûts ?','Une chose que tu n’avais qu’en petite quantité (밖에)']],
+['나와 잘 맞는 사람','La personne qui te correspond','Décris la personne avec qui tu t’entends bien (ami, colocataire).',['Comment est-elle ?','Pourquoi vous entendez-vous bien ? (-기 때문에)','Comment l’as-tu rencontrée ? (-는데요)']],
+['해 보고 싶은 체험','Une nouvelle expérience','Présente une activité que tu aimerais essayer.',['Quelle activité ? Est-ce plutôt facile, cher, dangereux ? (-는/(으)ㄴ 편이다)','Que fais-tu pour t’y préparer ? (-게)','Avec qui aimerais-tu la faire ?']],
+['친구에게 쓰는 편지','Lettre à un ami (반말)','Écris à un ami proche, en style familier, comment se passent tes débuts dans un nouvel endroit.',['Comment ça se passe ? (en 반말)','Qu’est-ce qui était difficile au début ? (처음에는)','Qu’est-ce qui va mieux maintenant ?']],
+['나의 꿈','Ton rêve','Parle de ton rêve ou de ton avenir.',['Qui veux-tu être, ou comme qui ? (처럼)','Comment en es-tu venu(e) au coréen ? (-게 되다)','Que fais-tu pour réaliser ton rêve ?']]],
+'3A':[
+['오랜만에 쓰는 편지','Des nouvelles','Écris en style familier à un ami que tu n’as pas vu depuis longtemps.',['Donne de tes nouvelles et pose des questions (-니?)','Comment te semble-t-il ? (-아/어 보이다)','Propose-lui de vous voir (-자)']],
+['친구들 소식','Les nouvelles des autres','Rapporte les nouvelles de tes amis ou de ta famille.',['Que t’ont-ils raconté ? (-는다고 하다)','Qu’en déduis-tu ? (-나 보다)','Et toi, quoi de neuf ?']],
+['이사 계획','Un déménagement','Tu penses déménager : explique ton projet.',['Où penses-tu aller ? (-(으)ㄹ까 하다)','À quelles conditions ? (-지만 않으면)','Que dois-tu faire avant le déménagement ?']],
+['집안일 나누기','Partager les tâches','Organise le ménage avec ton colocataire ou ta famille.',['Dans quel ordre faire les tâches ? (-고 나서)','Qui fait quoi ? (-(으)ㄹ 테니까)','Quelle tâche détestes-tu ?']],
+['환불 문의','Un achat raté','Tu as acheté quelque chose en ligne qui ne va pas. Écris au service client.',['Qu’as-tu remarqué en l’essayant ? (-아/어 보니까)','Que faut-il faire pour être remboursé(e) ? (-(으)려면)','Que demandes-tu ?']],
+['고장 난 물건','Un appareil en panne','Raconte la panne d’un appareil et ce que tu as fait.',['Que s’est-il passé ?','Que voulais-tu faire, et qu’as-tu fait finalement ? (-(으)려다가)','Rappelle une évidence (-잖아요)']],
+['특별한 기념일','Un anniversaire','Parle d’un anniversaire ou d’une fête que tu célèbres.',['Depuis combien de temps ? (-(으)ㄴ 지)','Qu’avez-vous fait ce jour-là ?','Qu’est-ce que quelqu’un a proposé ? (-자고 하다)']],
+['행사 참가','Participer à un événement','Présente un concours ou un événement auquel tu veux participer.',['Dans quel but ? (-기 위해서)','Que dois-tu faire pour t’inscrire ?','Ta résolution (-아야겠다/어야겠다)']],
+['날씨와 기분','La météo et l’humeur','Explique comment la météo change ton humeur.',['Comment te sens-tu quand il pleut, quand il fait beau ? (-아지다/어지다)','Que fais-tu au lieu de sortir ? (-는/(으)ㄴ 대신에)','Quelle saison te fait du bien ?']],
+['아픈 친구에게','Conseils de santé','Un ami est malade : écris-lui des conseils.',['Quels sont ses symptômes ?','Que doit-il faire ? (-도록 하세요)','À quelle condition ira-t-il mieux ? (-아야/어야)']],
+['나만의 스트레스 해소법','Ta façon de décompresser','Présente une activité qui te fait du bien.',['Qu’as-tu constaté en la pratiquant ? (-더라고요)','Que se passe-t-il quand on continue ? (-다 보면)','Pourquoi la conseilles-tu ?']],
+['추천하고 싶은 작품','Une recommandation','Écris une critique d’un film, d’une série ou d’une chanson, en style écrit (-는다/ㄴ다/다).',['De quoi ça parle ?','Qu’est-ce qui t’a touché(e) ?','Que t’a-t-on conseillé à son sujet ? (-(으)라고 하다)']]],
+'3B':[
+['잊지 못할 경험','Une expérience marquante','Raconte une expérience qui t’a marqué(e) (bénévolat, stage, voyage).',['Qu’as-tu fait pour les autres ? (-아/어 드리다)','Même si c’était difficile… (-아도/어도)','Qu’as-tu appris ?']],
+['공연 후기','Après un concert','Raconte un concert ou un événement où tu es allé(e).',['De quoi avais-tu peur avant ? (-(으)ㄹ까 봐)','Comment as-tu eu les billets ? (-(으)ㄹ 텐데)','Qu’est-ce qui t’a le plus marqué(e) ?']],
+['내가 좋아하는 맛','Un plat que tu aimes','Présente un plat que tu aimes et son goût.',['Quel goût a-t-il ?','Pourquoi l’aimes-tu ? (-거든요)','La réaction d’un ami qui le goûte (-는구나)']],
+['나의 요리법','Ta recette','Écris la recette d’un plat simple, étape par étape.',['De quoi as-tu besoin ?','Les étapes dans l’ordre (-(으)ㄴ 다음에)','Que faut-il préparer à l’avance ? (-아/어 놓다)']],
+['운이 나쁜 날','Une journée ratée','Raconte une journée où tout est allé de travers.',['Que s’est-il passé dès le matin ? (-자마자)','Qu’as-tu oublié, perdu ou cassé ? (-아/어 버리다)','Comment la journée s’est-elle terminée ?']],
+['사과 편지','Une lettre d’excuses','Écris une lettre d’excuses après un malentendu.',['Que s’était-il passé ? (-았었/었었-)','Que regrettes-tu ? (-(으)ㄹ걸 그랬다)','Que proposes-tu pour te réconcilier ?']],
+['동호회 회원 모집','Recruter pour un club','Écris une annonce pour recruter des membres dans un club de loisirs.',['Que fait-on dans ce club ? (-는다거나)','Comment ça se passe ? (-아/어 가지고)','Comment s’inscrire ?']],
+['나의 휴가','Tes vacances','Parle de tes dernières vacances ou de tes vacances idéales.',['Pourquoi n’as-tu pas pu partir plus tôt ? (-느라고)','Où aimerais-tu aller ?','Réponds modestement à un compliment (-기는요)']],
+['결혼식에 다녀와서','Un mariage','Raconte un mariage auquel tu as assisté, ou décris un mariage coréen.',['Comment s’est passée la cérémonie ?','Qu’as-tu deviné sur les mariés ? (-는/(으)ㄴ 모양이다)','Une comparaison (N같이)']],
+['명절 이야기','Une fête traditionnelle','Raconte une fête traditionnelle (설날, 추석 ou une fête de ton pays).',['Qu’as-tu remarqué ? (-던데요)','Qu’as-tu fait, et quel a été le résultat ? (-았더니/었더니)','Qu’est-ce que tu aimes dans cette fête ?']],
+['취업 준비','Préparer un emploi','Explique comment tu te prépares pour un emploi ou un projet.',['Que fais-tu à l’avance ? (-아/어 두다)','Comment avance ta préparation ? (-아/어 가다)','Quel est ton objectif ?']],
+['유학 계획','Étudier en Corée','Présente ton projet d’études ou de séjour en Corée.',['Que prépares-tu en ce moment ? (-는 중이다)','Les difficultés (-기는 하다)','Pourquoi la Corée ?']]]};
+const TXN={'1A':[4,6],'1B':[5,8],'2A':[6,10],'2B':[8,12],'3A':[10,14],'3B':[12,16]};
+const TXLV={'1A':'débutant','1B':'débutant','2A':'débutant, deuxième niveau','2B':'débutant, deuxième niveau','3A':'intermédiaire','3B':'intermédiaire'};
+// repérage : 'validateur|expression' ; # = fin de mot
+// Repérage indicatif : 'validateur|expression' ; # = fin de mot. Validateurs : voir txOK.
+const TXR={
+'-이에요/예요':['c|이에요','v|예요'],
+'은/는':['c|은#','v|는#'],
+'이/가':['c|이#','v|가#'],
+'이/가 아니에요':['-|(이|가)\\s?아니'],
+'이, 그, 저':['-|(^|[\\s.,!?])(이|그|저)\\s(?=[가-힣])'],
+'에 있다 / 에 없다':['-|에\\s?(있|없|계)','-|에\\s[^.!?\\n]*?\\s(있|없|계)'],
+'-아요/어요':['a|요#'],
+'을/를':['c|을#','v|를#'],
+'에 가다':['-|에\\s?(가(요|고|서|는|면|세|자|야|려|기|지|도|봐|보|겠|[\\s.,!?]|$)|갈(?=[\\s.,!?]|$|게|래|까|거|수|때)|간\\s|갑(니|시)|갔|와(요|서|도|야|[\\s.,!?]|$)|왔|오(고|는|면|세|려|기|지|십|겠|[\\s.,!?]|$)|올(?=[\\s.,!?]|$|게|래|까|거|수|때)|온\\s|옵(니|시)|다니|다녀|다녔)'],
+'하고':['h|하고#'],
+'Les compteurs (단위 명사)':['-|(^|[^가-힣])(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|스무|\\d+)\\s?(개|명|마리|잔|권|병|장|살|벌|켤레|대|그릇|송이|사람|번|채|봉지|캔|접시)(?![가-힣]*다)'],
+'-(으)세요':['U|(으)?세요'],
+'에 (le temps)':['-|(\\d|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|반)\\s?시에#','-|시\\s?반에#','-|\\d\\s?(일|월|년|분)에#','-|(요일|주말|아침|점심|저녁|오전|오후|밤|새벽|방학|휴가|생일|평일|작년|올해|내년|봄|여름|가을|겨울)에#','-|(지난|다음|이번)\\s?(주|달|해)에#'],
+'○ 시 ○ 분':['-|(^|[^가-힣])(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|\\d{1,2})\\s?시(?!간|작|장|계|청|험|골|내|기|원|합|켜|키|도|트|민|각|선|절|즌|설|인|대|외)','-|\\d+\\s?분','-|[일이삼사오육칠팔구]?십[일이삼사오육칠팔구]?\\s?분'],
+'안':['-|(^|[\\s.,!?])안\\s(?=[가-힣])'],
+'Le ㅂ irrégulier':['-|(더|추|매|어려|쉬|가까|무서|귀여|반가|즐거|아름다|고마|가벼|무거|뜨거|차가|시끄러|부드러|새로|자유로|부러|부끄러|아쉬|외로|싱거|구|누)(워|웠|운|울|우니|우면)','-|도(와|왔|운|울|우니|우면)'],
+'에서':['s|에서#'],
+'-았/었-':['P|[가-힣](?=[가-힣])'],
+'-고 싶다':['r|고\\s?싶'],
+'-(으)ㄹ까요?':['l|까요','l|까(?=\\?)'],
+'무슨 + nom':['-|무슨\\s?(?=[가-힣])'],
+'못 + verbe':['-|(^|[\\s.,!?])못(\\s|하|해|했)'],
+'-(으)러 가다':['u|(으)?러\\s(가|와|오|갔|왔|다니|다녀|나가|나와|들어)'],
+'도':['o|도#'],
+'-아서/어서 (cause)':['C|서#'],
+'-(으)ㄹ 거예요':['l|\\s?(거예요|거에요|거야|겁니다|거였|거라고|것입니다|거고|거니까)'],
+'-(으)ㄴ (adjectifs)':['J|\\s(?=[가-힣])'],
+'-ㅂ니다/습니다, -ㅂ니까/습니까':['b|니(다|까)'],
+'Mots interrogatifs':['-|(누구|누가|뭐|무엇|무슨|언제|어디|어떻게|어떤|어느|왜|몇|얼마)'],
+'(으)로 (direction)':['k|으로#','w|로#'],
+'에서 ~ 까지':['s|까지#'],
+'-아요/어요 (demande)':['D|요#'],
+'-(으)려고 하다':['u|(으)?려고'],
+'-고':['R|고#(?!\\s?(싶|있|나서|계))'],
+'-(으)ㄴ 후에':['n|\\s?후(에)?#'],
+'보다 (comparaison)':['s|보다(?=[\\s.,!?]|$|는|도)'],
+'-지만':['r|지만'],
+'-아야/어야 되다':['a|야\\s?(돼|되|해|했|하|합)'],
+'-기 전에':['r|기\\s?전(에)?#'],
+'-아서/어서 (succession)':['S|서#'],
+'-(으)ㄹ 수 있다/없다':['l|\\s?수\\s?(있|없)'],
+'-고 있다':['r|고\\s?(있|계시|계세|계셨)'],
+'에게 / 한테':['s|(에게|한테)#'],
+'-(으)니까 (cause)':['u|(으)?니까(요)?#'],
+'(이)라고 하다':['c|이라고\\s?(해|하|했|합|불러)','v|라고\\s?(해|하|했|합|불러)'],
+'-는 (verbe + nom)':['M|는\\s(?=[가-힣])'],
+'-거나 / (이)나':['r|거나#','c|이나#','v|나#'],
+'-(으)ㄹ까요? (demander un avis)':['l|까요','l|까(?=\\?)'],
+'마다':['s|마다#'],
+'-(으)ㄹ 때':['l|\\s?때'],
+'-기로 하다':['r|기로\\s?(했|해|하|합)'],
+'에다가':['s|에다(가)?#'],
+'-기가 좋다':['r|기(가)?\\s?좋'],
+'-지 않다, -지 못하다':['r|지\\s?(않|못)'],
+'-(으)면서':['u|(으)?면서'],
+'-지요? (-죠?)':['r|(지요|죠)#'],
+'-(으)면':['u|(으)?면#'],
+'Le ㅅ irrégulier':['-|(나아|나았|나으|지어|지었|지으|저어|저었|저으|부어|부었|부으|그어|그었|그으)'],
+'-는데 / -(으)ㄴ데':['r|는데#','n|데#'],
+'-아/어 보다 (essayer)':['a|\\s?(보세요|봐요|봐#|볼래|볼까|보자|볼게|보고\\s?싶|봅시다)'],
+'-는/(으)ㄴ/(으)ㄹ 것 같다':['q|\\s?(것|거)\\s?같'],
+'-는 게 어때요?':['-|는\\s?(게|것이)\\s?어때'],
+'Le ㅎ irrégulier':['-|(빨개|빨간|파래|파란|노란|노래졌|하얘|하얀|까매|까만|어때|어떤|그런(?!데)|이런|저런)'],
+'-(으)면 좋겠다':['u|(으)?면\\s?좋겠'],
+'-(으)ㄴ 적이 있다 / 없다':['n|\\s?적(이|은|도)?\\s?(있|없)'],
+'동안':['-|\\s동안#','s|동안#'],
+'-아/어 보다 (expérience)':['a|\\s?(봤|본\\s?적)'],
+'-(으)ㄴ (verbe au passé + nom)':['K|\\s(?=[가-힣])'],
+'-(으)ㄹ래요?':['l|래(요)?#'],
+'-(으)ㄹ게요':['l|게(요)?#'],
+'에서부터':['s|에서부터#'],
+'-(으)ㄹ (verbe + nom, à venir)':['L|\\s(?=[가-힣])'],
+'-(으)시- (l’honorifique)':['U|(으)?(세요|셨|십니|셔서|셔요|시는|시고|시면|시지|신다)','s|께서#'],
+'에게만, 에게도':['s|(에게|한테)(만|도)#'],
+'-다가':['r|다가#'],
+'-아/어 주다':['a|\\s?(주세요|줘|줬|줄|주시|주고|주면|주는|줍니다|주었)'],
+'-네요':['r|네요#'],
+'-지 말다':['r|지\\s?(마세요|마|말고|말자|맙시다|마십시오|말아)'],
+'-아도/어도 되다':['a|도\\s?(돼|되|괜찮)'],
+'-(으)면 안 되다':['u|(으)?면\\s?안\\s?(돼|되)'],
+'에게서 / 한테서 / 께':['s|(에게서|한테서|께)#'],
+'-(으)니까 (découverte)':['N|(으)?니까(요)?#'],
+'-는데 / -(으)ㄴ데 (contraste)':['r|는데#','n|데#'],
+'밖에':['s|밖에#'],
+'-기 때문에':['r|기\\s?때문','-|\\s때문(에)?#'],
+'-는데요 / -(으)ㄴ데요':['r|는데요#','n|데요#'],
+'-는/(으)ㄴ 편이다':['n|\\s?편이'],
+'-게 (le but)':['g|게#(?!\\s?(되|됐|돼|될))'],
+'-아/어 (le style familier, 반말)':['p|어#','F|[가-힣](?=[.?!~…]|\\s*$)','c|이야#','v|야#'],
+'에는, 에서는':['s|(에는|에서는)#'],
+'처럼':['s|처럼#'],
+'-게 되다':['g|게\\s?(되|됐|돼|될)'],
+'-니?, -자 (style familier)':['r|니\\?','r|자(?=[.!~…]|\\s*$)'],
+'-아/어 보이다':['a|\\s?(보여|보이|보였|보입)'],
+'-는다고/ㄴ다고/다고 하다':['-|(다고|냐고)\\s?(해|하|했|합|들었)'],
+'-나 보다 / -(으)ㄴ가 보다':['r|(나|가)\\s?(봐|봅|보네|보다)'],
+'-(으)ㄹ까 하다':['l|까\\s?(해|하|했|합)'],
+'-지만 않으면':['r|지만\\s?않으면'],
+'-고 나서':['r|고\\s?나서'],
+'-(으)ㄹ 테니까':['l|\\s?테니(까)?'],
+'-아/어 보니까':['a|\\s?보니(까)?'],
+'-(으)려면':['u|(으)?려면'],
+'-잖아요':['r|잖아'],
+'-(으)려다가':['u|(으)?려다(가)?'],
+'-(으)ㄴ 지':['n|\\s지(?=\\s|$)'],
+'-자고 하다':['r|자고\\s?(해|하|했|합)'],
+'-기 위해서':['r|기\\s?위해','-|(을|를)\\s?위해'],
+'-아야겠다/어야겠다':['a|야겠'],
+'-아지다/어지다':['A|(져|졌|집니|지(면|고|는|니|기|지|도|요|세)|질|진)'],
+'-는/(으)ㄴ 대신에':['-|\\s?대신(에)?#'],
+'-도록 하다':['r|도록'],
+'-아야/어야':['a|야#'],
+'-다 보면':['r|다\\s?보면'],
+'-더라고요':['r|더라'],
+'-는다/ㄴ다/다 (style écrit)':['n|다(?=[.!?…]|\\s*$)','p|다(?=[.!?…]|\\s*$)','-|이다(?=[.!?…]|\\s*$)','Z|다(?=[.!?…]|\\s*$)'],
+'-(으)라고 하다':['V|(으)?라고\\s?(해|하|했|합|하셨)'],
+'-아도/어도':['a|도#'],
+'-아/어 드리다':['a|\\s?(드려|드렸|드릴|드리|드립)'],
+'-(으)ㄹ까 봐':['l|까\\s?(봐|봤)'],
+'-(으)ㄹ 텐데':['l|\\s?텐데'],
+'-거든요':['r|거든'],
+'-는구나 / -구나':['r|(는)?구나','r|(는)?군(요)?#'],
+'-아/어 놓다':['a|\\s?(놓|놔|놨)'],
+'-(으)ㄴ 다음에':['n|\\s?다음(에)?#'],
+'-자마자':['r|자마자'],
+'-아/어 버리다':['a|\\s?(버리|버려|버렸|버릴|버립)'],
+'-았었/었었-':['p|었(?=[가-힣])'],
+'-(으)ㄹ걸 그랬다':['-|걸\\s?그랬'],
+'-아/어 가지고':['a|\\s?가지고'],
+'-는다거나 / -ㄴ다거나':['-|다거나'],
+'-느라고':['r|느라'],
+'-기는요':['r|기는요'],
+'-는/(으)ㄴ 모양이다':['n|\\s?모양이'],
+'같이':['s|같이#'],
+'-던데요':['r|던데'],
+'-았더니/었더니':['p|더니'],
+'-아/어 가다':['a|\\s(가요|가고|가는|갔|가면|간다|갈|갑니다)'],
+'-아/어 두다':['a|\\s?(두었|두면|두고|두세요|둬|뒀|둘|둡니다|두는|두자)'],
+'-기는 하다':['r|기는\\s?(하|해|했|합)'],
+'-는 중이다':['-|는\\s?중이','-|\\s중이(에요|야|다|었|에)']};
+// mots figés qui ressemblent à une terminaison (그래서, 같이, 바다가…)
+const TXF=new Set('그리고 그래서 그런데 그러니까 그러면 그래도 그렇지만 그러나 그러면서 그러다가 그러고 하지만 그럼 아니면 왜냐하면 어서 혼자서 둘이서 셋이서 바다가 정도 포도 같이 많이 깊이 높이 깨끗이 똑같이 열심히 천천히 조용히 어떻게 이렇게 저렇게 그렇게 새로 서로 별로 주로 바로 따로 정말로 진짜로 먼저 다시 그래 아니 아직 얼마나 도로 요즘 가끔 조금 아까'.split(' '));
+// verbes et adjectifs courants absents des listes de mots (가다, 많다…) ; adjectifs : J
+const TXV0='가다 오다 하다 있다 없다 되다 알다 모르다 살다 놀다 자다 먹다 마시다 보다 사다 주다 받다 만나다 배우다 가르치다 기다리다 걷다 앉다 서다 열다 닫다 입다 신다 쓰다 읽다 듣다 말하다 웃다 울다 좋아하다 싫어하다 잊다 잃다 팔다 찾다 걸리다 떠나다 도착하다 끝나다 시작하다 나가다 들어가다 나오다 들어오다 올라가다 내려가다 돌아가다 돌아오다 일어나다 넘어지다 바꾸다 보내다 부르다 만들다 버리다 놓다 두다 치다 타다 내리다 들다 빌리다 갖다 가지다 드리다 계시다 주무시다 드시다 넣다 빼다 씻다 끄다 켜다 고르다 정하다 묻다 돕다 굽다 눕다 짓다 낫다 붓다',
+ TXJ0='좋다 싫다 많다 적다 크다 작다 길다 짧다 높다 낮다 멀다 가깝다 쉽다 어렵다 비싸다 싸다 빠르다 느리다 같다 다르다 맛있다 맛없다 재미있다 재미없다 예쁘다 바쁘다 아프다 피곤하다 행복하다 따뜻하다 덥다 춥다 넓다 좁다 밝다 어둡다 무겁다 가볍다 깨끗하다 더럽다 조용하다 시끄럽다 친절하다 귀엽다 멋있다 착하다 똑똑하다 맵다 짜다 달다 뜨겁다 차갑다 시원하다 건강하다 유명하다 편하다 불편하다 중요하다 필요하다 괜찮다 새롭다 즐겁다 기쁘다 슬프다 무섭다 외롭다 부럽다 아름답다 고맙다 반갑다 어떻다 그렇다 이렇다 빨갛다 파랗다 노랗다 하얗다 까맣다 쌀쌀하다 선선하다 포근하다 심심하다 배고프다 졸리다 부드럽다 싱겁다 아쉽다 귀찮다 새롭다',
+ TXNX=new Set('해 가 자 와 봐 사 줘 써 타 서 이 그 안 못 잘 더 다 또 좀 꼭 참 왜 늘 하고 에서 까지 부터 보다 처럼 마다 밖에 에게 한테 께서 이랑 랑'.split(' ')),TXPR=new Set('저 나 너 우리 저희'.split(' '));
+// formes en -아/어 des verbes d’enchaînement : -아서/어서 de succession (가서, 만나서, 앉아서…) plutôt que de cause
+const TXSQ=new Set('가 와 만나 앉아 서 일어나 누워 내려 타 들어가 들어와 나가 나와 올라가 올라와 내려가 내려와 돌아가 돌아와 다녀와 사 만들어 구워 씻어 깎아 잘라 빌려 찾아 받아 모여 건너 가져가 가져와 꺼내 넣어 끓여 걸어 데려가 데려와'.split(' '));
+const TXN1=new Set('번 분 년 반 돈 눈 문 손 원 층 판 편 끈 건 신 선 전 순 인'.split(' '));
+const TXAV=[0,1,3,4,5,6,9,10,14,15],TXPV=[0,1,3,4,6,9,10,14],TXB='(?=[\\s.,!?…~)\\]"\'»:;]|$)';
+let TXL0=null;const TXL=()=>{if(TXL0)return TXL0;const N=new Set('저 나 너 우리 저희 이것 그것 저것 이거 그거 저거 여기 거기 저기 누구 뭐 무엇 오늘 내일 어제 지금 바다 의자 남자 여자 모자 과자 피자 혼자 최고 사과 의사 가수 기타 친구 어머니 언니 아버지 동생 강아지'.split(' ')),V=new Set(TXV0.split(' ')),J=new Set(TXJ0.split(' '));
+ TXJ0.split(' ').forEach(x=>V.add(x));
+ Object.values(DB).forEach(D=>D.forEach(l=>l.words.forEach(w=>{const k=String(w.ko).replace(/\([^)]*\)/g,'').trim();if(!k)return;const p=k.split(/\s+/),z=p[p.length-1];
+  if(/다$/.test(z)&&z.length>1){V.add(z);if(p.length===1&&/^(être|avoir l’air)/.test(w.fr))J.add(z)}else if(p.length===1)N.add(k);else p.forEach(t=>{if(t.length>1&&!/다$/.test(t))N.add(t)})})));
+ ['바다','캐나다'].forEach(x=>{V.delete(x);N.add(x)});TXNX.forEach(x=>N.delete(x));return TXL0={N,V,J}};
+const txA=c=>{const d=CJ.dec(c);return!!d&&d.t===0&&TXAV.includes(d.v)&&!'에예께게데네래세다까'.includes(c)};
+// formes de dictionnaire possibles d’un mot au modificateur (먹은, 큰, 긴, 빨간, 추운…)
+const txLem=t=>{const c=[...t],s=c.pop(),h=c.join(''),d=CJ.dec(s||'');if(!d)return[];const o=[];if(s==='은'||s==='을'||s==='는')o.push(h);o.push(h+CJ.enc(d.l,d.v,0),h+CJ.enc(d.l,d.v,8),h+CJ.enc(d.l,d.v,27));
+ if(s==='운'||s==='울'){const q=c.pop(),e=q&&CJ.dec(q);if(e&&e.t===0)o.push(c.join('')+CJ.enc(e.l,e.v,17))}return o.map(x=>x+'다')};
+function txOK(s,i,m,v){if(v==='-')return true;const L=TXL(),isH=c=>!!(c&&CJ.dec(c));
+ if(v==='P'){const d=CJ.dec(m[0]);return!!d&&d.t===20&&TXPV.includes(d.v)}
+ if(v==='F'){let a=i;while(a>0&&isH(s[a-1]))a--;const tok=s.slice(a,i+1);return txA(m[0])&&!L.N.has(tok)&&!TXF.has(tok)}
+ const p=s[i-1],d=p&&CJ.dec(p);if(!d)return false;let a=i-1;while(a>0&&isH(s[a-1]))a--;const st=s.slice(a,i);let b=i;if(isH(m[0]))while(b<s.length&&isH(s[b]))b++;const tok=s.slice(a,Math.max(b,i));
+ if(TXF.has(tok)||TXF.has(st))return false;
+ const nn=x=>L.N.has(x),nS=x=>TXPR.has(x)||TXN1.has(x)||(x.length>1&&L.N.has(x)&&!L.V.has(x+'다')),vb=x=>!TXPR.has(x)&&(L.V.has(x+'다')||/(하|있|없)$/.test(x)),lem=()=>txLem(st);
+ if(isH(m[0])&&nn(st+m[0][0]))return false;
+ switch(v){
+  case'a':return txA(p)&&!nS(st)&&!nn(tok);
+  case'A':return txA(p)&&st!=='가'&&!nS(st);
+  case'p':return d.t===20&&TXPV.includes(d.v);
+  case'l':return d.t===8;
+  case'n':return d.t===4;
+  case'q':return d.t===4||d.t===8;
+  case'b':return d.t===17;
+  case'C':case'S':{if(!txA(p)||nS(st)||nn(tok))return false;const q=TXSQ.has(st)&&!/(비가|눈이)\s*$/.test(s.slice(Math.max(0,a-6),a))&&!/^\s*반가/.test(s.slice(i+1,i+6));return v==='S'?q:!q}
+  case'D':{const e=CJ.dec(s[i-2]||'');if(!txA(p)||nS(st)||nn(tok)||(st.length>1&&e&&e.t===20))return false;const z=Math.max(s.lastIndexOf('.',i),s.lastIndexOf('!',i),s.lastIndexOf('?',i),s.lastIndexOf('\n',i));return/같이|함께/.test(s.slice(z+1,i))}
+  case'r':return!nS(st)&&!nn(tok);
+  case'R':return p!=='려'&&p!=='다'&&!nS(st)&&!nn(tok)&&!(/하$/.test(st)&&nn(st.slice(0,-1))&&!L.V.has(st+'다'));
+  case'g':return p!=='에'&&d.t!==8&&!nS(st)&&!nn(tok);
+  case'u':case'U':case'V':case'N':if(v==='U'&&p==='마')return false;if(TXPR.has(st))return false;
+   if(v==='V'&&!(L.V.has(st+'다')||/하$/.test(st)||(d.t===8&&L.V.has(st+'다'))||(d.t===0&&L.V.has(st.slice(0,-1)+CJ.enc(d.l,d.v,8)+'다'))))return false;
+   {const ok=m[0]==='으'?d.t>0&&d.t!==8:d.t===0||d.t===8;if(!ok||v!=='N')return ok}
+   if(/보$/.test(st))return true;return[...s.slice(i+m.length).split(/[.!?\n]/)[0]].some(c=>{const x=CJ.dec(c);return!!x&&x.t===20&&!'있없겠'.includes(c)});
+  case'c':return d.t>0&&!vb(st);
+  case'v':return d.t===0&&p!=='으'&&!vb(st);
+  case'k':return d.t>0&&d.t!==8&&!vb(st);
+  case'w':return(d.t===0||d.t===8)&&!vb(st);
+  case's':return!vb(st);
+  case'o':return(nn(st)||!txA(p))&&!vb(st);
+  case'h':return!L.V.has(st+'하다')&&!vb(st);
+  case'J':return d.t===4&&!nS(st)&&(lem().some(x=>L.J.has(x))||/(있|없)는$/.test(st));
+  case'K':return d.t===4&&st!=='한'&&!nS(st)&&!/(있|없)는$/.test(st)&&!/는$/.test(st)&&lem().some(x=>L.V.has(x)&&!L.J.has(x));
+  case'L':return d.t===8&&!nn(st)&&lem().some(x=>L.V.has(x));
+  case'M':{if(nS(st))return false;if(/하$/.test(st))return true;if(L.V.has(st+'다'))return!L.J.has(st+'다');const c=[...st],e=CJ.dec(c.pop()||'');return!!e&&e.t===0&&L.V.has(c.join('')+CJ.enc(e.l,e.v,8)+'다')}
+  case'Z':return L.J.has(tok)||/(있|없)다$/.test(tok);
+ }return false}
+const TXRE={};const txHit=(s,t)=>{const R=TXR[t];if(!R)return false;for(const r of R){const v=r[0],k=t+'|'+r;let re=TXRE[k];if(!re)re=TXRE[k]=new RegExp(r.slice(2).replace(/#/g,TXB),'g');re.lastIndex=0;let m;while((m=re.exec(s))){if(txOK(s,m.index,m[0],v))return true;if(!m[0].length)re.lastIndex++}}return false};
+/*Atelier d’écriture : un sujet par leçon, repérage de la grammaire, demande de correction à coller dans une IA gratuite. Les textes restent dans S.tx (sur l’appareil).*/
+Object.assign(IC,{pen:'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a2.1 2.1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.8a.5.5 0 0 0 .6.6l2.8-.8a2 2 0 0 0 .9-.5Z"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'});
+const TXAI=[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Gemini','https://gemini.google.com/app'],['Le Chat','https://chat.mistral.ai/chat']];
+const txE=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txLs=()=>(DB[BK]||[]).map(l=>l.lesson);
+const txSj=c=>{const i=txLs().indexOf(c);return i>=0&&TXS[BK]?TXS[BK][i]:null};
+const txPts=c=>{const g=(GRB[BK]||GR).find(g=>g[0]===c);return g?g[1].map((p,k)=>({t:p[0],k,c})).filter(p=>!/^Prononciation/.test(p.t)&&TXR[p.t]):[]};
+const txAll=()=>txLs().flatMap(txPts);
+const txSent=t=>String(t||'').split(/[.!?…。\n]+/).filter(x=>/[가-힣]/.test(x)).length;
+const txD=d=>{if(!d)return'';const[y,m,j]=d.split('-').map(Number);return j+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m-1]};
+const txPrompt=(c,t)=>{const sj=c?txSj(c):null,P=c?txPts(c).map(p=>p.t):[];
+ return `Bonjour ! J’apprends le coréen avec le manuel Sejong Korean ${BK} (niveau ${TXLV[BK]||'débutant'}). Peux-tu corriger mon texte comme un professeur bienveillant ?
+
+${sj?`Sujet (leçon ${c}) : ${sj[0]} (${sj[1]})
+Consigne : ${sj[2]}
+Grammaire de la leçon que je dois utiliser : ${P.join(' ; ')}`:`Sujet libre. J’essaie de réutiliser la grammaire du livre ${BK}.`}
+
+Mon texte :
+"""
+${String(t).trim()}
+"""
+
+Réponds en français, en 4 parties :
+1. Mon texte corrigé en entier, en coréen.
+2. Mes erreurs une par une : ce que j’ai écrit → la correction, avec une explication courte et simple.
+3. ${sj?'La grammaire de la leçon : ce que j’ai bien utilisé, ce qui manque ou est faux.':'La grammaire : ce que j’ai bien utilisé, et ce que je pourrais ajouter.'}
+4. Deux conseils pour progresser, et une phrase plus naturelle que j’aurais pu écrire, avec sa traduction.
+Reste à mon niveau : pas de grammaire trop avancée. Si une phrase est correcte, dis-le simplement, sans inventer d’erreur.`};
+const txList=c=>{const T=S.tx||{},ks=Object.keys(T).map(Number).filter(k=>T[k]&&String(T[k].t||'').trim()).sort((a,b)=>(a||99)-(b||99));if(!ks.length)return'';
+ return `<section class='card tx-ls'><h3>${ic('list',18)} Mes textes · ${BK}</h3>${ks.map(k=>{const e=T[k],sj=k?txSj(k):null,n=txSent(e.t),cr=String(e.c||'').trim();return `<button type='button' class='tx-it${k===c?' cur':''}' data-txl='${k}' aria-current='${k===c}'><span><b>${k?'Leçon '+k+' · '+(sj?sj[1]:''):'Sujet libre'}</b><small>${n} phrase${n>1?'s':''} · ${cr?'corrigé':'pas encore corrigé'}${e.u?' · '+txD(e.u):''}</small></span>${cr?`<span class='tx-ok'>${ic('check',16)}</span>`:ic('arrow',18)}</button>`}).join('')}<p class='mut tx-note'>Tes textes et leurs corrections sont gardés sur cet appareil, et dans la sauvegarde (Réglages).</p></section>`};
+V.redac=()=>{S.tx=S.tx||{};const ls=txLs();if(!ls.length||!TXS[BK]){set(`<div class='card c'><p>Pas de sujets d’écriture pour ce manuel.</p></div>`);return}
+ let c=S.txl;if(c!==0&&!ls.includes(c)){const u=(typeof units==='function'?units():[]).find(l=>ls.includes(l));c=ls.includes(S.cl)?S.cl:u||ls[0]}S.txl=c;
+ const free=c===0,sj=free?null:txSj(c),e=S.tx[c]||{},n=TXN[BK]||[5,8],P=free?[]:txPts(c),W=free?[]:((DB[BK].find(l=>l.lesson===c)||{words:[]}).words),has=k=>S.tx[k]&&String(S.tx[k].t||'').trim();
+ set(`<div class='chips' role='group' aria-label='Choisir le sujet'>${ls.map(l=>`<button data-txl='${l}' class='${l===c?'on':''}' aria-pressed='${l===c}' aria-label='Sujet de la leçon ${l}${has(l)?', texte commencé':''}'>${l}${has(l)?`<i class='tx-dot' aria-hidden='true'></i>`:''}</button>`).join('')}<button data-txl='0' class='${free?'on':''}' aria-pressed='${free}'>Sujet libre${has(0)?`<i class='tx-dot' aria-hidden='true'></i>`:''}</button></div>
+ <section class='card tx-sj'><div class='eyebrow'>${ic('pen',14)} ${free?'Sujet libre':`Leçon ${c} · <span class='ko' lang='ko'>${sj[0]}</span>`}</div><h2 class='tx-h'>${free?'Écris sur ce que tu veux':sj[1]}</h2><p class='tx-c'>${frnb(free?`Ta journée, un souvenir, un projet, une personne… Réutilise la grammaire de tout le livre ${BK} : les points repérés s’affichent sous ton texte.`:sj[2])}</p>${free?'':`<ul class='tx-id'>${sj[3].map(x=>`<li>${frnb(x)}</li>`).join('')}</ul>`}<p class='mut tx-n'>${ic('target',15)} Vise ${n[0]} à ${n[1]} phrases.</p></section>
+ ${free?'':`<section class='card tx-gr'><h3>Grammaire à placer</h3><p class='mut'>Un point s’allume quand il est repéré dans ton texte. Touche-le pour revoir la règle.</p><div class='tx-pts' id='txp'>${P.map(p=>`<button type='button' class='tx-pt' data-pt='${BK}|${c}|${p.k}' data-txt='${txE(p.t)}'><span class='tx-ck'>${ic('check',14)}</span><span class='ko'>${p.t}</span></button>`).join('')}</div><p class='mut tx-note'>Repérage automatique, à titre indicatif : c’est la correction qui vérifie vraiment.</p></section>`}
+ <section class='card tx-ed'><label for='txa' class='tx-lab'>Ton texte</label><textarea id='txa' class='ko' lang='ko' rows='6' autocapitalize='off' autocomplete='off' autocorrect='off' spellcheck='false' placeholder='한국어로 써 보세요…'>${txE(e.t||'')}</textarea><div class='tx-st'><span id='txn' aria-live='polite'></span><span id='txs' class='mut'></span></div>${free?`<div id='txf' aria-live='polite'></div>`:''}${W.length?`<details class='tx-w'><summary>Mots de la leçon (${W.length}) : touche pour les ajouter</summary><div class='tx-wl'>${W.map(w=>`<button type='button' data-txw='${txE(w.ko)}'><span class='ko' lang='ko'>${w.ko}</span><small>${w.fr}</small></button>`).join('')}</div></details>`:''}${has(c)||String(e.c||'').trim()?`<button type='button' class='tx-del' id='txx'>${ic('x',16)} Effacer ce texte</button>`:''}</section>
+ <section class='card tx-co'><h3>${ic('spark',18)} Faire corriger, gratuitement</h3><ol class='tx-steps'><li><b>Copie la demande de correction.</b> Elle contient le sujet, ton texte et ce qu’il faut vérifier.<div class='bar'><button type='button' class='p' id='txc'>${ic('copy',18)} Copier la demande</button></div><div id='txm' aria-live='polite'></div></li><li><b>Colle-la dans une IA gratuite</b>, celle que tu préfères :<div class='tx-ai'>${TXAI.map(a=>`<a class='lb' href='${a[1]}' target='_blank' rel='noopener'>${a[0]} ${ic('ext',14)}</a>`).join('')}</div></li><li><b>Colle sa réponse ici</b> pour la garder avec ton texte :<textarea id='txr' rows='4' placeholder='Colle ici la correction'>${txE(e.c||'')}</textarea></li></ol><details class='tx-pr'><summary>Voir la demande</summary><pre id='txq'></pre></details><p class='mut tx-note'>Ton texte reste sur ton appareil : il ne part vers une IA que si tu le colles toi-même. Une IA peut se tromper : en cas de doute, demande à ton professeur.</p></section>
+ ${txList(c)}`);
+ const ta=$('#txa'),tr=$('#txr');let tm=0;
+ const grow=x=>{x.style.height='auto';x.style.height=Math.max(x.scrollHeight+2,x===ta?168:110)+'px'};
+ const upd=()=>{const t=ta.value,k=txSent(t),ok=k>=n[0];
+  $('#txn').innerHTML=`${ok?ic('check',15)+' ':''}<b>${k}</b> phrase${k>1?'s':''} sur ${n[0]} à ${n[1]}`;$('#txn').className=ok?'tx-good':'';
+  document.querySelectorAll('#txp .tx-pt').forEach(b=>{const on=!!t.trim()&&txHit(t,b.dataset.txt);b.classList.toggle('hit',on);b.setAttribute('aria-label',b.dataset.txt+(on?' : repéré dans ton texte':' : pas encore repéré'))});
+  if(free){const hits=t.trim()?txAll().filter(p=>txHit(t,p.t)):[];$('#txf').innerHTML=hits.length?`<p class='tx-lab tx-fh'>Grammaire du livre repérée (${hits.length})</p><div class='tx-pts'>${hits.map(p=>`<button type='button' class='tx-pt hit' data-pt='${BK}|${p.c}|${p.k}'><span class='tx-ck'>${ic('check',14)}</span><span class='ko'>${p.t}</span><small>L${p.c}</small></button>`).join('')}</div>`:''}
+  $('#txq').textContent=txPrompt(c,t||'(mon texte)')};
+ const keep=()=>{const t=ta.value,r=tr.value;if(!t.trim()&&!r.trim())delete S.tx[c];else{const o=S.tx[c]||{d:today()};o.t=t;o.c=r;o.u=today();S.tx[c]=o}save();$('#txs').textContent=t.trim()?'Enregistré':''};
+ const vis=()=>{const k=ta.closest('.tx-ed')?.querySelector('.kbd');if(!k)return;const y=ta.getBoundingClientRect().bottom,z=k.getBoundingClientRect().top;if(y>z+1)window.scrollBy(0,y-z+2)};
+ ta.addEventListener('input',()=>{grow(ta);vis();keep();clearTimeout(tm);tm=setTimeout(upd,free?250:120)});tr.addEventListener('input',()=>{grow(tr);keep()});
+ if(kbdMode()==='app')mountKbd(ta,ta,1);else $('.tx-st').insertAdjacentHTML('afterend',kbHelp());
+ upd();grow(ta);if(tr.value)grow(tr);showChip();
+ let at=null;ta.addEventListener('blur',()=>{at=[ta.selectionStart,ta.selectionEnd]});
+ document.querySelectorAll('[data-txw]').forEach(b=>b.onclick=()=>{const w=b.dataset.txw,v=ta.value,[a,z]=!ta.readOnly&&at?at:[v.length,v.length],pre=v.slice(0,a),post=v.slice(z),ins=(pre&&!/\s$/.test(pre)?' ':'')+w+(post&&!/^[\s.,!?…]/.test(post)?' ':'');ta.value=pre+ins+post;at=[a+ins.length,a+ins.length];ta.dispatchEvent(new Event('input',{bubbles:true}))});
+ const x=$('#txx');if(x)x.onclick=()=>{if(!confirm('Effacer ce texte et sa correction ? Ils ne pourront pas être récupérés.'))return;delete S.tx[c];save();V.redac()};
+ $('#txc').onclick=async()=>{const t=ta.value;if(!t.trim()){$('#txm').innerHTML=`<div class='fb'>Écris d’abord ton texte, puis copie la demande.</div>`;return}const q=txPrompt(c,t);let ok=false;
+  try{await navigator.clipboard.writeText(q);ok=true}catch(er){try{const z=document.createElement('textarea');z.value=q;z.setAttribute('readonly','');z.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(z);z.select();ok=document.execCommand('copy');z.remove()}catch(er2){}}
+  $('#txm').innerHTML=ok?`<div class='fb good'>${ic('check',16)} Demande copiée. Ouvre une IA ci-dessous et colle-la dans la conversation.</div>`:`<div class='fb'>La copie automatique n’a pas marché : ouvre « Voir la demande » et copie le texte à la main.</div>`;if(!ok)document.querySelector('.tx-pr').open=true};
+};
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-txl]');if(!b)return;S.txl=+b.dataset.txl;save();if(cur==='redac'){V.redac();if(b.closest('.tx-ls'))window.scrollTo(0,0)}else go('redac')});
 V.hub=()=>{const due=dueList().length,sec=(t,ids)=>`<div class='eyebrow sec'>${t}</div><div class='tiles2'>${ids.filter(i=>!(S.a.nc&&i==='speed')).map(i=>`<button class='tile' data-gt='${i}'><span class='ti'>${ic(EXL[i][1],20)}</span><b>${EXL[i][0]}</b><small>${EXL[i][2]}</small></button>`).join('')}</div>`;
- set(`${forYou()}${sec('Apprendre',['flash','sheet','find','res'])}${sec('Grammaire',['gram','gord','conjq','conj'])}${sec('S’entraîner',['quiz',...(picPool().length>=4?['pic']:[]),...(exprOK()?['expr']:[]),'fill','odd','order','write','pairs'])}${sec('Écoute et prononciation',['listen','dict','comp','pron','rep'])}${sec('Défis',['speed','exam'])}`)};
+ set(`${forYou()}${sec('Apprendre',['flash','sheet','find','res'])}${sec('Grammaire',['gram','gord','conjq','conj'])}${sec('S’entraîner',['quiz',...(picPool().length>=4?['pic']:[]),...(exprOK()?['expr']:[]),'fill','odd','order','pairs'])}${sec('Écrire',['write','redac'])}${sec('Écoute et prononciation',['listen','dict','comp','pron','rep'])}${sec('Défis',['speed','exam'])}`)};
 V.stats=()=>{const al=A.filter(learned).length,hard=A.filter(w=>{const r=S.w[w.k];return r&&r.ko>0&&r.ko>=r.ok}),bar=(a,b,n)=>{const w=A.filter(x=>x.l>=a&&x.l<=b),k=w.filter(learned).length;return `<div class='card'><b>${n}</b><div class='pb'><i style='width:${k/w.length*100}%'></i></div><span class='mut'>${k} / ${w.length} mots acquis</span></div>`},rc=S.best?Math.max(0,...Object.values(S.best)):0,ex=S.ex?Math.max(0,...Object.values(S.ex)):0;
  set(`<div class='stats'><div class='stat'>${ic('flame',22)}<b>${streak()} j</b><span class='mut'>Série quotidienne</span></div><div class='stat'>${ic('star',22)}<b>${S.xp||0}</b><span class='mut'>XP · niveau ${Math.floor((S.xp||0)/100)+1}</span></div><div class='stat'>${ic('check',22)}<b>${al}</b><span class='mut'>mots acquis sur ${A.length}</span></div></div>
  <div class='g' style='margin-top:12px'>${bar(...RN(R1),rl(R1))}${bar(...RN(R2),rl(R2))}</div>

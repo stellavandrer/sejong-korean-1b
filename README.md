@@ -36,7 +36,8 @@ Le bouton « Je révise » en haut ouvre un panneau pour choisir le manuel (1A, 
 
 - **Apprendre** : cartes (glisser à droite = je savais), fiche surlignable avec l'audio de chaque mot, la recherche dans tout le manuel et les livres officiels.
 - **Grammaire** : quiz de grammaire (avec la règle et « Revoir ce point » après chaque réponse), mots en ordre, conjuguer, fiche de conjugaison.
-- **S'entraîner** : quiz, **expressions** (retrouver le mot qui manque dans une expression comme 이삿짐을 ___ : surtout utile en 3A et 3B), phrases à compléter, intrus, syllabes, écriture (mots et phrases entières), paires.
+- **S'entraîner** : quiz, **expressions** (retrouver le mot qui manque dans une expression comme 이삿짐을 ___ : surtout utile en 3A et 3B), phrases à compléter, intrus, syllabes, paires.
+- **Écrire** : l'écriture de mots et de phrases, et l'**atelier d'écriture** : pour chaque leçon des 6 manuels, un sujet (consigne, trois idées, nombre de phrases visé) et les points de grammaire de la leçon à placer. Les points s'allument quand ils sont repérés dans le texte (`txHit` : expressions et vérifications de `TXR`, testées sur 486 phrases ; repérage indicatif), les mots de la leçon s'ajoutent d'une touche, le texte est gardé sur l'appareil (`S.tx`). Le bouton **« Copier la demande »** prépare une demande de correction (sujet, texte, grammaire à vérifier, réponse en français et au niveau du manuel) à coller dans une IA gratuite (ChatGPT, Claude, Gemini, Le Chat) ; la réponse se colle sous le texte pour la garder. Un **sujet libre** repère la grammaire de tout le livre. On y accède aussi depuis chaque leçon du cours.
 - **Écoute et prononciation** :
   - **Écoute** : entendre un mot, trouver son sens ; les autres choix sont des mots qui se prononcent presque pareil (넓다 / 넣다 / 짧다), il faut donc bien écouter ;
   - **Dictée** : entendre un mot ou une phrase et l'écrire en coréen ;
@@ -98,6 +99,7 @@ Seules les polices de lecture se chargent depuis Internet ; sans connexion, la p
 - Aucun compte, aucun serveur : la progression est enregistrée **dans le navigateur de chacun**.
 - Elle n'est pas synchronisée automatiquement. Pour la changer d'appareil, utilise **Réglages → Exporter / Importer**.
 - Rien n'est envoyé ni collecté.
+- L'atelier d'écriture n'envoie rien : la demande de correction est copiée dans le presse-papiers, et c'est l'utilisateur qui la colle, s'il le veut, dans l'IA de son choix.
 
 ## Contenu
 
