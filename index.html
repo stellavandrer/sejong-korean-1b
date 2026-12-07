@@ -261,6 +261,11 @@ footer.cr,.cr{text-align:center;font-size:.85em;margin:18px 0 0}.cr a{color:inhe
 .orsn{margin:8px 0}
 .orrate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
 .orrate button,.orrd button{padding:9px 6px}
+.orai{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:0 14px;text-align:left}
+.orai>summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--acc);display:flex;align-items:center;gap:8px}
+.orai textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;font-size:1.1em;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.orail{padding-left:20px;margin:6px 0 8px;text-align:left}
+.orail li{margin:12px 0;line-height:1.45}
 </style></head><body>
 <header class="appbar"><div class="in"><button id="bk" class="icon" aria-label="Retour" hidden></button><div class="brand"><div class="seal" aria-hidden="true">한</div><h1><small>SEJONG 1B</small><span id="ttl">Révisions</span></h1></div><select id="sc" aria-label="Leçons à réviser"></select><button id="scb" aria-haspopup="dialog" hidden></button><button id="srb" class="icon" aria-label="Rechercher dans le manuel"></button></div></header>
 <section id="pn" class="card" hidden style="max-width:868px;width:calc(100% - 32px);margin:14px auto" aria-label="Confort de lecture"></section>
@@ -842,7 +847,7 @@ V.inst=()=>{const url=location.origin+location.pathname,p=PF(),sa=SA(),blk=(t,b,
  if(DIP)document.querySelectorAll('[data-inst]').forEach(b=>b.hidden=false)};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // Mise à jour de l'appli installée : à l'ouverture et au retour sur l'appli, on compare avec la version publiée
-const BUILD='2026-12-06.9';
+const BUILD='2026-12-07.1';
 const goNew=v=>{location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};
 function showUpd(v){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.25)';d.innerHTML='<span>Une nouvelle version est disponible.</span><button style="min-height:40px;padding:6px 14px;border-radius:10px;border:0;background:var(--paper);color:var(--ink);font-weight:700">Mettre à jour</button>';d.querySelector('button').onclick=()=>goNew(v);document.body.appendChild(d)}
 async function chkVer(auto){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),v=(await r.json()).build;if(!v||v===BUILD)return;let t=0;try{t=+sessionStorage.getItem('sk_rl')||0}catch(e){}if(auto&&Date.now()-t>60000&&!(K&&K.run)&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){try{sessionStorage.setItem('sk_rl',String(Date.now()))}catch(e){}goNew(v);return}showUpd(v)}catch(e){}}
@@ -1258,8 +1263,8 @@ V.course=()=>{const ls=GR.map(g=>g[0]);let c=+S.cl;if(!ls.includes(c))c=units()[
  <div class='card' style='margin-top:12px'><h2 style='margin:0 0 4px;font-size:1.1em'>S’entraîner sur la leçon ${c}</h2><p class='mut' style='margin:0'>Pour réviser plusieurs leçons à la fois : onglet Exercices, partie Grammaire.</p><div class='bar' style='margin-top:12px'><button class='p' data-once='gram|${c}'>${ic('spell')} Quiz de grammaire</button><button data-once='gord|${c}'>${ic('listord')} Mots en ordre</button></div>${txSj(c)?`<button class='tile' data-txl='${c}' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('pen',20)}</span><b>Écrire un texte : ${txSj(c)[1]}</b><small>Un sujet sur cette leçon, à faire corriger gratuitement par une IA</small></button>`:''}${ORAL&&ORAL.q.some(x=>x[0]===+c)?`<button class='tile' data-once='oralq|${c}' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('help',20)}</span><b>S’entraîner à l’oral : leçon ${c}</b><small>Les questions de l’examinateur, à toi de répondre à voix haute</small></button>`:''}<button class='tile' data-gt='conj' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('book',20)}</span><b>Conjugaison : 보다 → 봐요</b><small>La méthode -아요 / -어요, le passé, le formel et les irréguliers</small></button><button class='tile' data-gt='res' style='margin-top:12px;width:100%;text-align:left'><span class='ti'>${ic('list',20)}</span><b>Livres officiels, ${BK}</b><small>Manuel, cahier d’exercices et audios sur le site officiel</small></button><p class='mut' style='margin:12px 0 0;font-size:.9em'>Résumés rédigés pour t’aider à réviser, d’après le plan du manuel. Pour le détail, reporte-toi à ton livre.</p></div>`);
  gqzRender();showChip()};
 
-const EXL={flash:['Cartes','layers','Retourne et mémorise'],sheet:['Fiche','file','La fiche du cours, à surligner'],list:['Liste','list','Tous les mots, avec recherche'],quiz:['Quiz','help','20 questions à choix'],fill:['Phrases','type','Complète la phrase'],odd:['Intrus','target','Trouve le mot qui ne va pas'],order:['Syllabes','shuffle','Reconstitue le mot'],write:['Écriture','edit','Écris en coréen'],redac:['Atelier d’écriture','pen','Un sujet par leçon, à faire corriger'],pairs:['Paires','grid','Associe mots et traductions'],speed:['Chrono','timer','60 secondes, un maximum de points'],exam:['Examen blanc','trophy','5 parties, 40 questions, 25 min'],daily:['Révision du jour','flame','Les mots à revoir aujourd’hui'],expr:['Expressions','type','Trouve le mot qui manque'],listen:['Écoute','vol','Entends le mot, trouve le sens'],dict:['Dictée','type','Écoute et écris en coréen'],comp:['Compréhension','ear','Comprends une phrase entendue'],pron:['Prononciation','spark','Comment ça se prononce vraiment ?'],rep:['Répète et compare','mic','Enregistre-toi et compare'],gram:['Quiz de grammaire','spell','Choisis la bonne forme'],gord:['Mots en ordre','listord','Remets la phrase en ordre'],conj:['Conjugaison','book','La méthode et les irréguliers'],res:['Livres officiels','list','Manuels, cahiers et audios'],pic:['Images','grid','Quel mot pour cette image ?'],inst:['Installer l’appli','grid','Sur téléphone et ordinateur'],conjq:['Conjuguer','swap','보다 → 봐요 : à toi !'],find:['Recherche','search','Un mot, une forme, une règle'],oralq:['Questions orales','help','L’examinateur demande, tu réponds'],oralr:['Jeux de rôle','chat','Une scène, réplique par réplique'],oralm:['30 secondes','timer','Parle seul sur un sujet'],oralb:['Oral blanc','mic','Questions, scène et 30 secondes']};
-const EXER=new Set(['expr','dict','comp','pron','rep','listen','flash','quiz','fill','odd','order','write','redac','pairs','speed','exam','daily','gram','gord','conjq','pic','find','oralq','oralr','oralm','oralb']);
+const EXL={flash:['Cartes','layers','Retourne et mémorise'],sheet:['Fiche','file','La fiche du cours, à surligner'],list:['Liste','list','Tous les mots, avec recherche'],quiz:['Quiz','help','20 questions à choix'],fill:['Phrases','type','Complète la phrase'],odd:['Intrus','target','Trouve le mot qui ne va pas'],order:['Syllabes','shuffle','Reconstitue le mot'],write:['Écriture','edit','Écris en coréen'],redac:['Atelier d’écriture','pen','Un sujet par leçon, à faire corriger'],pairs:['Paires','grid','Associe mots et traductions'],speed:['Chrono','timer','60 secondes, un maximum de points'],exam:['Examen blanc','trophy','5 parties, 40 questions, 25 min'],daily:['Révision du jour','flame','Les mots à revoir aujourd’hui'],expr:['Expressions','type','Trouve le mot qui manque'],listen:['Écoute','vol','Entends le mot, trouve le sens'],dict:['Dictée','type','Écoute et écris en coréen'],comp:['Compréhension','ear','Comprends une phrase entendue'],pron:['Prononciation','spark','Comment ça se prononce vraiment ?'],rep:['Répète et compare','mic','Enregistre-toi et compare'],gram:['Quiz de grammaire','spell','Choisis la bonne forme'],gord:['Mots en ordre','listord','Remets la phrase en ordre'],conj:['Conjugaison','book','La méthode et les irréguliers'],res:['Livres officiels','list','Manuels, cahiers et audios'],pic:['Images','grid','Quel mot pour cette image ?'],inst:['Installer l’appli','grid','Sur téléphone et ordinateur'],conjq:['Conjuguer','swap','보다 → 봐요 : à toi !'],find:['Recherche','search','Un mot, une forme, une règle'],oralq:['Questions orales','help','L’examinateur demande, tu réponds'],oralr:['Jeux de rôle','chat','Une scène, réplique par réplique'],oralm:['30 secondes','timer','Parle seul sur un sujet'],oralb:['Oral blanc','mic','Questions, scène et 30 secondes'],oralia:['Examinateur IA','spark','Passe l’oral à voix haute avec une IA']};
+const EXER=new Set(['expr','dict','comp','pron','rep','listen','flash','quiz','fill','odd','order','write','redac','pairs','speed','exam','daily','gram','gord','conjq','pic','find','oralq','oralr','oralm','oralb','oralia']);
 const TABS=[['home','Accueil','home'],['hub','Exercices','layers'],['course','Cours','book'],['stats','Progrès','trophy'],['set','Réglages','sliders']];
 const TABOF={home:'home',hub:'hub',sheet:'hub',list:'hub',course:'course',conj:'course',res:'course',stats:'stats',set:'set',inst:'set'};
 const wodItem=()=>{const[y,m,d]=today().split('-').map(Number),n=Math.floor(Date.UTC(y,m-1,d)/864e5),L=lessonsOf(),E0=EX.filter(x=>L.has(x[0])),E=E0.length?E0:EX,x=E[(n*7)%E.length];return{x,w:A.find(w=>w.ko===x[3]&&w.l===x[0])}};
@@ -1645,7 +1650,7 @@ V.redac=()=>{S.tx=S.tx||{};const ls=txLs();if(!ls.length||!TXS[BK]){set(`<div cl
 };
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-txl]');if(!b)return;S.txl=+b.dataset.txl;save();if(cur==='redac'){V.redac();if(b.closest('.tx-ls'))window.scrollTo(0,0)}else go('redac')});
 V.hub=()=>{const due=dueList().length,sec=(t,ids)=>`<div class='eyebrow sec'>${t}</div><div class='tiles2'>${ids.filter(i=>!(S.a.nc&&i==='speed')).map(i=>`<button class='tile' data-gt='${i}'><span class='ti'>${ic(EXL[i][1],20)}</span><b>${EXL[i][0]}</b><small>${EXL[i][2]}</small></button>`).join('')}</div>`;
- set(`${forYou()}${sec('Apprendre',['flash','sheet','find','res'])}${sec('Grammaire',['gram','gord','conjq','conj'])}${sec('S’entraîner',['quiz',...(picPool().length>=4?['pic']:[]),...(exprOK()?['expr']:[]),'fill','odd','order','pairs'])}${sec('Écrire',['write','redac'])}${sec('Écoute et prononciation',['listen','dict','comp','pron',...(ORAL?[]:['rep'])])}${ORAL?sec('Parler',['oralq','oralr','oralm','rep']):''}${sec('Défis',['speed','exam',...(ORAL?['oralb']:[])])}`)};
+ set(`${forYou()}${sec('Apprendre',['flash','sheet','find','res'])}${sec('Grammaire',['gram','gord','conjq','conj'])}${sec('S’entraîner',['quiz',...(picPool().length>=4?['pic']:[]),...(exprOK()?['expr']:[]),'fill','odd','order','pairs'])}${sec('Écrire',['write','redac'])}${sec('Écoute et prononciation',['listen','dict','comp','pron',...(ORAL?[]:['rep'])])}${ORAL?sec('Parler',['oralq','oralr','oralm','rep']):''}${sec('Défis',['speed','exam',...(ORAL?['oralb','oralia']:[])])}`)};
 V.stats=()=>{const al=A.filter(learned).length,hard=A.filter(w=>{const r=S.w[w.k];return r&&r.ko>0&&r.ko>=r.ok}),bar=(a,b,n)=>{const w=A.filter(x=>x.l>=a&&x.l<=b),k=w.filter(learned).length;return `<div class='card'><b>${n}</b><div class='pb'><i style='width:${k/w.length*100}%'></i></div><span class='mut'>${k} / ${w.length} mots acquis</span></div>`},rc=S.best?Math.max(0,...Object.values(S.best)):0,ex=S.ex?Math.max(0,...Object.values(S.ex)):0;
  set(`<div class='stats'><div class='stat'>${ic('flame',22)}<b>${streak()} j</b><span class='mut'>Série quotidienne</span></div><div class='stat'>${ic('star',22)}<b>${S.xp||0}</b><span class='mut'>XP · niveau ${Math.floor((S.xp||0)/100)+1}</span></div><div class='stat'>${ic('check',22)}<b>${al}</b><span class='mut'>mots acquis sur ${A.length}</span></div></div>
  <div class='g' style='margin-top:12px'>${bar(...RN(R1),rl(R1))}${bar(...RN(R2),rl(R2))}</div>
@@ -1824,6 +1829,54 @@ const orPt=(l,t)=>{const g=GR.find(g=>g[0]===l),k=g?g[1].findIndex(p=>p[0]===t):
 const orPriv=`<p class='mut orpv'>Ton enregistrement reste sur cet appareil : il n’est ni envoyé ni gardé.</p>`;
 const orRateDock=()=>`<p class='mut c' style='margin:16px 0 0'>Comment ça s’est passé ?</p><div class='bar dock orrd'><button data-orv='0'>À revoir</button><button data-orv='1'>Presque</button><button class='p' data-orv='2'>Réussi</button></div>`;
 const orRateBind=f=>document.querySelectorAll('[data-orv]').forEach(b=>b.onclick=()=>f(+b.dataset.orv));
+// Correction par une IA gratuite : on dicte (micro du clavier) ou on écrit sa réponse, l’appli copie la demande ; rien n’est envoyé par l’appli
+const orCopy=async q=>{let ok=false;try{await navigator.clipboard.writeText(q);ok=true}catch(e){try{const z=document.createElement('textarea');z.value=q;z.setAttribute('readonly','');z.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(z);z.select();ok=document.execCommand('copy');z.remove()}catch(e2){}}return ok};
+const orAIL=L=>`<div class='tx-ai'>${TXAI.filter(a=>L.includes(a[0])).map(a=>`<a class='lb' href='${a[1]}' target='_blank' rel='noopener'>${a[0]} ${ic('ext',14)}</a>`).join('')}</div>`;
+const orAIq=(t,x,a)=>{const g=t==='q';return `Bonjour ! J’apprends le coréen avec le manuel Sejong Korean ${BK} (niveau ${TXLV[BK]||'débutant'}) et je prépare mon examen oral. Peux-tu corriger ma réponse orale comme un examinateur bienveillant ?
+
+${g?`Question de l’examinateur (leçon ${x[0]}) : ${x[1]} (${x[2]})`:`Sujet sur lequel je dois parler 30 secondes (leçon ${x[0]}) : ${x[1]} (${x[2]})`}
+Grammaire de la leçon à utiliser : ${x[5]}
+
+Ma réponse (je l’ai dite à voix haute puis dictée au téléphone : la ponctuation, les espaces et parfois un mot peuvent venir de la dictée) :
+"""
+${a}
+"""
+
+Réponds en français, en 4 parties :
+1. Ma réponse corrigée, en coréen.
+2. Mes erreurs une par une : ce que j’ai dit → la correction, avec une explication courte et simple. Ne compte pas la ponctuation ni les espaces.
+3. ${g?'Est-ce que je réponds bien à la question, avec des phrases complètes ? Qu’est-ce que je pourrais ajouter (une raison, un moment, un lieu) ?':'Est-ce que je parle bien du sujet, et assez pour tenir 30 secondes ? Qu’est-ce que je pourrais ajouter ?'}
+4. Une réponse modèle un peu plus riche, toujours à mon niveau, avec sa traduction.
+Reste à mon niveau : pas de grammaire trop avancée. Si ma réponse est correcte, dis-le simplement, sans inventer d’erreur.`};
+const orAI=()=>`<details class='orai'><summary>${ic('spark',16)} Faire corriger ma réponse par une IA</summary><ol class='orail'><li><b>Dicte ta réponse</b> : touche le champ, passe sur le clavier coréen, puis touche le micro du clavier et redis ta réponse. Tu peux aussi l’écrire.<textarea id='oraT' rows='3' lang='ko' class='ko' placeholder='Ta réponse en coréen'></textarea></li><li><b>Copie la demande</b> : elle contient la question, ta réponse et la grammaire à vérifier.<div class='bar'><button type='button' class='p' id='oraC'>${ic('copy',18)} Copier la demande</button></div><div id='oraM' aria-live='polite'></div></li><li><b>Colle-la dans une IA gratuite</b>, celle que tu préfères :${orAIL(['ChatGPT','Claude','Gemini','Le Chat'])}</li></ol><details class='tx-pr'><summary>Voir la demande</summary><pre id='oraQ'>Dicte ou écris d’abord ta réponse.</pre></details><p class='mut orpv'>Ta réponse ne part vers une IA que si tu la colles toi-même. La dictée du clavier passe par le service de ton téléphone (Apple ou Google). Une IA peut se tromper : en cas de doute, demande à ton professeur.</p></details>`;
+const orAIBind=(t,x)=>{const b=$('#oraC'),ta=$('#oraT');if(!b)return;const up=()=>{const a=ta.value.trim();$('#oraQ').textContent=a?orAIq(t,x,a):'Dicte ou écris d’abord ta réponse.'};ta.addEventListener('input',up);
+ b.onclick=async()=>{const a=ta.value.trim();if(!a){$('#oraM').innerHTML=`<div class='fb'>Dicte ou écris d’abord ta réponse.</div>`;return}up();const ok=await orCopy(orAIq(t,x,a));
+  $('#oraM').innerHTML=ok?`<div class='fb good'>${ic('check',16)} Demande copiée. Ouvre une IA ci-dessous et colle-la dans la conversation.</div>`:`<div class='fb'>La copie automatique n’a pas marché : ouvre « Voir la demande » et copie le texte à la main.</div>`;if(!ok)document.querySelector('.orai .tx-pr').open=true}};
+// Examinateur IA : une consigne à coller dans une IA qui a un mode vocal
+const orExamQ=()=>{const L=[...lessonsOf()].sort((a,b)=>a-b),D=DB[BK]||[];
+ const ls=L.map(l=>{const d=D.find(z=>z.lesson===l),g=((GR.find(z=>z[0]===l)||[0,[]])[1]).map(p=>p[0]).filter(t=>!/^Prononciation/.test(t)),q=ORAL.q.filter(x=>x[0]===l).slice(0,2).map(x=>x[1]);return `- Leçon ${l}${d?' ('+d.title+')':''} : ${g.join(' ; ')}${q.length?'. Exemples de questions : '+q.join(' / '):''}`}).join('\n');
+ return `Bonjour ! J’apprends le coréen avec le manuel Sejong Korean ${BK} (niveau ${TXLV[BK]||'débutant'}) et je prépare mon examen oral. Joue le rôle de mon examinateur, à voix haute.
+
+Déroulé :
+1. Pose-moi 8 questions en coréen, une à la fois, et attends ma réponse avant de passer à la suivante. Parle lentement, avec des phrases simples. Si je ne comprends pas, répète une fois, puis reformule plus simplement.
+2. Ensuite, joue avec moi une courte scène de la vie courante liée à mes leçons (magasin, restaurant, chemin, médecin, invitation…) : tu prends un rôle, moi l’autre, environ 4 répliques chacun.
+3. Termine en me donnant un sujet sur lequel je parle seul(e) environ 30 secondes.
+4. Pendant l’oral, ne me corrige pas et ne traduis pas : enchaîne comme un vrai examinateur. Si ma réponse est trop courte, pousse-moi à développer (왜요? 언제요? 누구하고요?).
+5. À la fin, passe au français et fais le bilan : pour chaque réponse, ce que j’ai dit, la version correcte et une explication courte ; puis mes 3 points forts et mes 3 points à travailler, avec des exemples.
+
+Reste à mon niveau : utilise seulement le vocabulaire et la grammaire du livre ${BK} et des livres précédents. Voici les leçons que je révise :
+${ls}
+
+Quand tu as lu cette consigne, dis-moi en français que tu attends mon signal, puis commence dès que je dis « 시작 ».`};
+V.oralia=()=>{if(!ORAL)return orNo();const q=orExamQ();
+ set(`<div class='card'><div class='eyebrow'>${ic('spark',14)} Examinateur IA</div><h2 style='margin:8px 0 4px'>${scl(curScope())}</h2><p class='mut' style='margin:0'>Une IA gratuite te fait passer l’oral à voix haute : elle pose les questions en coréen, joue une scène avec toi, te donne un sujet, puis corrige chaque réponse en français.</p>
+ <ol class='orail'><li><b>Copie la consigne</b> : elle explique le déroulé à l’IA et la limite à la grammaire de ta sélection.<div class='bar'><button type='button' class='p' id='oraC'>${ic('copy',18)} Copier la consigne</button></div><div id='oraM' aria-live='polite'></div></li>
+ <li><b>Ouvre une IA qui a un mode vocal</b>, de préférence dans son appli, colle la consigne et envoie-la :${orAIL(['ChatGPT','Gemini','Claude'])}</li>
+ <li><b>Passe en mode vocal</b> dans la même conversation et dis « 시작 » pour commencer. Réponds à voix haute, avec des phrases complètes.</li>
+ <li><b>À la fin</b>, l’IA fait le bilan en français : tu peux le relire dans la conversation.</li></ol>
+ <details class='tx-pr'><summary>Voir la consigne</summary><pre>${txE(q)}</pre></details>
+ <div class='tip'><b>${ic('bulb',16)} Bon à savoir</b><p style='margin-bottom:0'>Ta voix part vers l’IA que tu choisis : c’est toi qui décides. Les versions gratuites limitent parfois la durée du mode vocal. Si l’IA parle trop vite, dis-lui « 천천히 말해 주세요 ». Une IA peut se tromper : en cas de doute, demande à ton professeur.</p></div></div>`);
+ $('#oraC').onclick=async()=>{const ok=await orCopy(q);$('#oraM').innerHTML=ok?`<div class='fb good'>${ic('check',16)} Consigne copiée. Ouvre une IA ci-dessous et colle-la.</div>`:`<div class='fb'>La copie automatique n’a pas marché : ouvre « Voir la consigne » et copie le texte à la main.</div>`;if(!ok)document.querySelector('.tx-pr').open=true}};
 const orNo=()=>set(`<div class='card c'><p>L’oral est prêt pour le livre 1B. Choisis le livre 1B dans les réglages pour t’y entraîner.</p></div>`);
 // Bloc d’enregistrement : M’enregistrer / Arrêter, me réécouter, comparer avec l’exemple quand il est affiché
 const orRecUI=()=>`<div class='bar' style='justify-content:center'><button id='orr'>${ic('mic')} M’enregistrer</button><button id='orl' hidden>${ic('play')} Me réécouter</button><button id='orc' hidden>${ic('play')} Comparer</button></div><p id='orm' class='mut c' aria-live='polite' style='margin:8px 0 0'></p>`;
@@ -1841,9 +1894,9 @@ function oq(){orStop();const x=K.d[K.i],au=!!AUD[akey(x[1])];K.rv=false;
  set(`<div class='card'><div class='bar' style='justify-content:space-between;margin:0'><span class='pill'>Leçon ${x[0]}</span><span class='mut'>Question ${K.i+1} / ${K.n}</span></div><div class='pb'><i style='width:${K.i/K.n*100}%'></i></div>
  <div class='c'><p class='mut' style='margin:14px 0 6px'>Écoute la question, puis réponds à voix haute avec une phrase complète.</p>${au?`<div class='bar' style='justify-content:center'><button id='oqp'>${ic('vol')} Écouter la question</button><button id='oqs'>Lire la question</button></div>`:''}
  <div id='oqt'${au?' hidden':''}><div class='bl ko'>${x[1]}</div><div class='mut'>${frnb(x[2])}</div></div></div>
- ${orRecUI()}<div id='oqa'></div><div id='oqd' class='bar dock'><button class='p' id='oqv'>Voir un exemple de réponse</button></div>${orPriv}</div>`);
+ ${orRecUI()}${orAI()}<div id='oqa'></div><div id='oqd' class='bar dock'><button class='p' id='oqv'>Voir un exemple de réponse</button></div>${orPriv}</div>`);
  auto(x[1]);if(au){$('#oqp').onclick=()=>speak(x[1]);$('#oqs').onclick=()=>{$('#oqt').hidden=false;$('#oqs').remove()}}
- orRecBind(30,()=>K.rv?x[3]:null);
+ orRecBind(30,()=>K.rv?x[3]:null);orAIBind('q',x);
  $('#oqv').onclick=()=>{orEnd();K.rv=true;$('#oqt').hidden=false;const s=$('#oqs');if(s)s.remove();orShowCmp();
   $('#oqa').innerHTML=`<div class='ex'><div class='mut orlb'>Exemple de réponse</div><div class='ko orko'>${x[3]}${sb(x[3])}</div><div class='mut'>${frnb(x[4])}</div></div>${orPt(x[0],x[5])}`;
   $('#oqd').outerHTML=orRateDock();auto(x[3]);
@@ -1894,9 +1947,9 @@ function orGo30(){let left=30;
  $('#orf').onclick=stop}
 function orAfter(){clearInterval(T);const x=K.x;
  $('#ort').innerHTML=`<p class='orfin'>${ic('check',20)} C’est fini !</p><div class='bar' style='justify-content:center'>${K.u?`<button id='ormy'>${ic('play')} Me réécouter</button>`:''}<button id='orre'>${ic('shuffle')} Recommencer</button></div>`;
- $('#orx').innerHTML=`<div class='ex'><div class='mut orlb'>Exemple de réponse</div>${x[4].map(s=>`<div class='orsn'><span class='ko orko'>${s[0]}</span>${sb(s[0])}<div class='mut'>${s[1]}</div></div>`).join('')}<button id='oral'>${ic('vol')} Écouter tout l’exemple</button></div>${orPt(x[0],x[5])}${orRateDock()}`;
+ $('#orx').innerHTML=`${orAI()}<div class='ex'><div class='mut orlb'>Exemple de réponse</div>${x[4].map(s=>`<div class='orsn'><span class='ko orko'>${s[0]}</span>${sb(s[0])}<div class='mut'>${s[1]}</div></div>`).join('')}<button id='oral'>${ic('vol')} Écouter tout l’exemple</button></div>${orPt(x[0],x[5])}${orRateDock()}`;
  if($('#ormy'))$('#ormy').onclick=()=>orPlay(K.u);$('#orre').onclick=()=>orTalk();$('#oral').onclick=()=>orSeq(x[4].map(s=>s[0]));
- orRateBind(v=>{orMark('m',x,v);orList('m')})}
+ orAIBind('m',x);orRateBind(v=>{orMark('m',x,v);orList('m')})}
 
 // --- Oral blanc : 6 questions, 1 jeu de rôle, 1 sujet ; on se réécoute et on se note à la fin
 V.oralb=()=>{if(!ORAL)return orNo();const st=obBuild(),nq=st.filter(z=>z.t==='q').length;
