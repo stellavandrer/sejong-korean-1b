@@ -847,7 +847,7 @@ V.inst=()=>{const url=location.origin+location.pathname,p=PF(),sa=SA(),blk=(t,b,
  if(DIP)document.querySelectorAll('[data-inst]').forEach(b=>b.hidden=false)};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // Mise à jour de l'appli installée : à l'ouverture et au retour sur l'appli, on compare avec la version publiée
-const BUILD='2026-12-07.1';
+const BUILD='2026-12-07.2';
 const goNew=v=>{location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};
 function showUpd(v){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.25)';d.innerHTML='<span>Une nouvelle version est disponible.</span><button style="min-height:40px;padding:6px 14px;border-radius:10px;border:0;background:var(--paper);color:var(--ink);font-weight:700">Mettre à jour</button>';d.querySelector('button').onclick=()=>goNew(v);document.body.appendChild(d)}
 async function chkVer(auto){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),v=(await r.json()).build;if(!v||v===BUILD)return;let t=0;try{t=+sessionStorage.getItem('sk_rl')||0}catch(e){}if(auto&&Date.now()-t>60000&&!(K&&K.run)&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){try{sessionStorage.setItem('sk_rl',String(Date.now()))}catch(e){}goNew(v);return}showUpd(v)}catch(e){}}
@@ -1889,8 +1889,8 @@ function orRecBind(max,model){const msg=t=>{const m=$('#orm');if(m)m.textContent
 const orShowCmp=()=>{const c=$('#orc');if(c&&K.u)c.hidden=false};
 
 // --- Questions de l’examinateur : écouter, répondre à voix haute, comparer, se noter
-V.oralq=()=>{if(!ORAL)return orNo();const d=orSort('q',orIn(ORAL.q));K={d,i:0,n:Math.min(8,d.length),r:[0,0,0]};oq()};
-function oq(){orStop();const x=K.d[K.i],au=!!AUD[akey(x[1])];K.rv=false;
+V.oralq=()=>{if(!ORAL)return orNo();const d=orSort('q',orIn(ORAL.q));K={d,i:0,n:Math.min(8,d.length),r:[0,0,0]};orQ()};
+function orQ(){orStop();const x=K.d[K.i],au=!!AUD[akey(x[1])];K.rv=false;
  set(`<div class='card'><div class='bar' style='justify-content:space-between;margin:0'><span class='pill'>Leçon ${x[0]}</span><span class='mut'>Question ${K.i+1} / ${K.n}</span></div><div class='pb'><i style='width:${K.i/K.n*100}%'></i></div>
  <div class='c'><p class='mut' style='margin:14px 0 6px'>Écoute la question, puis réponds à voix haute avec une phrase complète.</p>${au?`<div class='bar' style='justify-content:center'><button id='oqp'>${ic('vol')} Écouter la question</button><button id='oqs'>Lire la question</button></div>`:''}
  <div id='oqt'${au?' hidden':''}><div class='bl ko'>${x[1]}</div><div class='mut'>${frnb(x[2])}</div></div></div>
@@ -1900,7 +1900,7 @@ function oq(){orStop();const x=K.d[K.i],au=!!AUD[akey(x[1])];K.rv=false;
  $('#oqv').onclick=()=>{orEnd();K.rv=true;$('#oqt').hidden=false;const s=$('#oqs');if(s)s.remove();orShowCmp();
   $('#oqa').innerHTML=`<div class='ex'><div class='mut orlb'>Exemple de réponse</div><div class='ko orko'>${x[3]}${sb(x[3])}</div><div class='mut'>${frnb(x[4])}</div></div>${orPt(x[0],x[5])}`;
   $('#oqd').outerHTML=orRateDock();auto(x[3]);
-  orRateBind(v=>{orMark('q',x,v);K.r[v]++;K.i++;if(K.i<K.n)return oq();orStop();endCard('oralq',`${K.r[2]} / ${K.n}`,`${K.r[2]} réussie${K.r[2]>1?'s':''}, ${K.r[1]} presque, ${K.r[0]} à revoir. Les questions à revoir reviendront en premier la prochaine fois.`)})}}
+  orRateBind(v=>{orMark('q',x,v);K.r[v]++;K.i++;if(K.i<K.n)return orQ();orStop();endCard('oralq',`${K.r[2]} / ${K.n}`,`${K.r[2]} réussie${K.r[2]>1?'s':''}, ${K.r[1]} presque, ${K.r[0]} à revoir. Les questions à revoir reviendront en premier la prochaine fois.`)})}}
 
 // --- Jeux de rôle et sujets de 30 secondes : on choisit dans une liste
 V.oralr=()=>{if(!ORAL)return orNo();orList('r')};
